@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2C3D4C">
+<title>Deutsch 5 · Lernstand &amp; Noten</title>
+<style>
+:root{
+  --slate-dark:#2C3D4C;--slate-base:#3E5668;--slate-mid:#6A8599;--slate-pale:#D0DCE6;--slate-ghost:#EEF3F7;
+  --rust-dark:#9E4E22;--rust-base:#D97A4A;--rust-mid:#EBA882;--rust-pale:#F5DDD1;--rust-ghost:#FBF0EB;
+  --sage-dark:#4D8B3F;--sage-base:#7DBB6F;--sage-mid:#A8D49D;--sage-pale:#DDF0D8;--sage-ghost:#F0FAF0;
+  --color-warning:#C17B00;--color-error:#C0392B;
+  --bg:#F5F4F1;--text:#1E2A35;--text-muted:#5A6A78;--line:#DCE3E8;--white:#fff;
+  --s1:#2F6FA8;--s2:#D97A4A;--s3:#14A08A;--s4:#B5850F;--s5:#C25A8A;--s6:#4D8B3F;
+  --lv0:#EBA882;--lv1:#F5DDD1;--lv2:#E6EAED;--lv3:#C9E6C1;--lv4:#8FC781;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{background:var(--slate-dark);color:#fff;border-bottom:5px solid var(--rust-base)}
+.top-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 20px}
+.top h1{font-size:1.25rem;margin:0;line-height:1.2}
+.top h1 small{display:block;font-size:.78rem;font-weight:500;opacity:.8}
+.top .spacer{flex:1}
+.top select{background:#fff;border:0;border-radius:9px;padding:7px 10px;color:var(--text)}
+nav.tabs{display:flex;gap:4px;padding:0 14px;background:var(--slate-base);overflow-x:auto}
+nav.tabs button{background:none;border:0;color:#fff;opacity:.82;padding:11px 14px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.active{opacity:1;border-bottom-color:var(--rust-mid)}
+main{padding:18px 20px 60px;max-width:1400px;margin:auto}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--slate-base);color:#fff}
+.btn.cta{background:var(--rust-base)}
+.btn.cta:hover{background:var(--rust-dark)}
+.btn.sec{background:#fff;color:var(--slate-dark);border:1px solid var(--slate-pale)}
+.btn.sec:hover{background:var(--slate-ghost)}
+.btn.small{padding:5px 9px;font-size:.85rem;border-radius:8px}
+.btn.danger{background:#fff;color:var(--color-error);border:1px solid var(--rust-pale)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{font-size:1.08rem;margin:0 0 4px;color:var(--slate-dark)}
+.card h3{font-size:.98rem;margin:14px 0 6px;color:var(--slate-dark)}
+.hint{color:var(--text-muted);font-size:.88rem;line-height:1.45;margin:4px 0 10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:1.6rem;color:var(--slate-dark)}
+.kpi span{color:var(--text-muted);font-size:.85rem}
+table{border-collapse:collapse;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.8rem;color:var(--text-muted);font-weight:700;background:var(--slate-ghost);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--slate-ghost);color:var(--slate-dark);margin:1px 2px;white-space:nowrap}
+.tag.nta{background:var(--rust-ghost);color:var(--rust-dark);border:1px solid var(--rust-pale)}
+.tag.warn{background:var(--rust-ghost);color:var(--color-error)}
+.tag.ok{background:var(--sage-ghost);color:var(--sage-dark)}
+.grade{font-weight:800;color:var(--slate-dark);white-space:nowrap}
+.muted{color:var(--text-muted)}
+.empty{padding:40px;text-align:center;color:var(--text-muted)}
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;border-radius:6px;font-weight:800;font-size:.82rem;color:var(--text)}
+.lv0{background:var(--lv0)}.lv1{background:var(--lv1)}.lv2{background:var(--lv2)}.lv3{background:var(--lv3)}.lv4{background:var(--lv4)}
+.lvx{outline:2px dashed var(--rust-dark);outline-offset:-2px}
+.legend .sq.lvx{background:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--text);margin:6px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.legend .sq{width:14px;height:14px;border-radius:4px}
+.chartbox{position:relative}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--slate-pale);border-radius:9px;box-shadow:0 6px 18px rgba(44,61,76,.15);padding:7px 10px;font-size:.8rem;z-index:5;min-width:170px;display:none}
+.tip b{display:block;margin-bottom:3px}
+.tip .r{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.tip .r i{width:10px;height:3px;border-radius:2px;display:inline-block;margin-right:4px}
+/* Personen */
+.split{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}
+@media (max-width:800px){.split{grid-template-columns:1fr}}
+.plist{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;max-height:78vh;overflow:auto;position:sticky;top:10px}
+.plist input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px}
+.pitem{display:flex;justify-content:space-between;gap:6px;padding:7px 9px;border-radius:9px;cursor:pointer}
+.pitem:hover{background:var(--slate-ghost)}
+.pitem.active{background:var(--slate-pale)}
+.bignote{font-size:2.1rem;font-weight:900;color:var(--slate-dark);line-height:1}
+.bignote small{font-size:1rem;color:var(--text-muted);font-weight:600}
+.critrows{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;font-size:.86rem}
+.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.pbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pbox h4{margin:0 0 6px;font-size:.92rem;color:var(--slate-dark)}
+/* Dialog */
+dialog{border:0;border-radius:16px;padding:0;max-width:min(980px,96vw);width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(30,42,53,.45)}
+.dhead{background:var(--slate-dark);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dhead h2{margin:0;font-size:1.1rem}
+.dbody{padding:16px 18px;max-height:70vh;overflow:auto}
+.dfoot{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.match-row td{font-size:.9rem}
+.match-row select{max-width:320px;width:100%;padding:5px;border:1px solid var(--line);border-radius:8px}
+.score{font-size:.75rem;font-weight:800;padding:2px 6px;border-radius:6px}
+.score.hi{background:var(--sage-pale);color:var(--sage-dark)}
+.score.mid{background:var(--rust-ghost);color:var(--rust-dark)}
+.score.lo{background:#F0F0F0;color:var(--text-muted)}
+input[type=text],input[type=date],input[type=number],select.in{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.drop{border:2px dashed var(--slate-mid);border-radius:14px;padding:22px;text-align:center;background:var(--slate-ghost);color:var(--slate-dark);cursor:pointer}
+.drop.over{background:var(--sage-ghost);border-color:var(--sage-dark)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--slate-dark);color:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:100;display:none;max-width:90vw}
+.sortable{cursor:pointer;user-select:none}
+.sortable:hover{color:var(--slate-dark)}
+#print{display:none}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff;font-size:10pt}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  .ppage{page-break-after:always;break-after:page}
+  .ppage:last-child{page-break-after:auto;break-after:auto}
+  .card{border:1px solid #bbb;break-inside:avoid}
+  .ppage .card{border:0;padding:0;margin:0;break-inside:auto}
+  .ppage h3{margin:8px 0 4px;font-size:10.5pt}
+  .ppage th,.ppage td{padding:3px 6px;font-size:8.5pt}
+  .ppage .profiles{grid-template-columns:repeat(3,1fr);gap:6px}
+  .ppage .pbox{padding:6px 8px;break-inside:avoid}
+  .ppage .pbox h4{font-size:8.5pt;margin-bottom:3px}
+  .ppage .critrows{font-size:7.5pt;gap:1px 6px}
+  .ppage .lv{min-width:18px;height:16px;font-size:7.5pt}
+  .ppage .legend{font-size:7.5pt;margin:3px 0}
+  .ppage .hint{font-size:7.5pt;margin:2px 0}
+  .ppage .bignote{font-size:20pt}
+  th{position:static}
+  .tablewrap{max-height:none;overflow:visible;border:0}
+  .lv,.legend i,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  svg *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.pp-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--slate-dark);padding-bottom:6px;margin-bottom:10px}
+.pp-head h1{margin:0;font-size:16pt}
+.pp-foot{font-size:8pt;color:var(--text-muted);margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <h1>Deutsch 5 · Lernstand &amp; Noten<small>Auswertungen der Reihen zusammenführen · Daten bleiben auf diesem Gerät</small></h1>
+    <div class="spacer"></div>
+    <label class="row" style="gap:6px;font-size:.88rem">Klasse <select id="classFilter"></select></label>
+    <button class="btn cta" id="importBtn">Auswertung importieren</button>
+    <input type="file" id="fileInput" accept=".json,application/json" multiple hidden>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="klasse" class="active">Klassenstatistik</button>
+    <button data-tab="profil">Schülerprofile</button>
+    <button data-tab="noten">Notenliste</button>
+    <button data-tab="arbeiten">Arbeiten</button>
+    <button data-tab="personen">Namen &amp; Zuordnung</button>
+    <button data-tab="einstellungen">Kompetenzbereiche &amp; Sicherung</button>
+  </nav>
+</header>
+<main id="view"></main>
+<div id="print"></div>
+<div class="toast" id="toast"></div>
+
+<dialog id="dlg"><div class="dhead"><h2 id="dlgTitle"></h2><button class="btn sec small" id="dlgClose" type="button">Schließen</button></div><div class="dbody" id="dlgBody"></div><div class="dfoot" id="dlgFoot"></div></dialog>
+
+<script>
+"use strict";
+/* =====================================================================
+   1. Profile der Auswertungsapps
+   Jede Reihe bekommt hier ein Profil: Kriterien, Punkte je Stufe,
+   Bonus, Notengrenzen (in Punkten, so wie die App sie berechnet),
+   Tendenzanzeige und das Kriterium, das beim LRS-NTA ersetzt wird.
+   Neue Reihe = neues Profil hinzufügen (plus Standardzuordnung unten).
+   ===================================================================== */
+const LEVEL_NAMES=["nicht vorhanden","in Ansätzen","Mindeststandard","Regelstandard","Leistungsstandard"];
+const LEVEL_SHORT=["0 · fehlt","1 · Ansätze","2 · Mindest","3 · Regel","4 · Leistung"];
+const ptsFromPct=(max,pcts,round)=>Object.fromEntries(Object.entries(pcts).map(([g,p])=>[g,round(max*p/100)]));
+const clampLv=v=>Math.max(0,Math.min(4,Number(v)||0));
+
+function quarterDisplay(p,T,M){ // Zootiere- und Märchen-Klassenarbeit
+  const g=gradeFromT(p,T); if(g===6)return "6";
+  const lo=T[g],hi=g===1?M+1:T[g-1],span=hi-lo;
+  if(p>=hi-span/4)return g+"+"; if(p<lo+span/4)return g+"−"; return String(g);
+}
+function gradeFromT(p,T){for(const g of [1,2,3,4,5])if(p>=T[g])return g;return 6}
+
+const PROFILES={
+  "d5ur1-lek1":{
+    reihe:"Wunschbriefe",title:"Wunschbriefe · Lernerfolgskontrolle",short:"Wunschbriefe",order:1,
+    criteria:[
+      {id:"situation",name:"Schreibsituation und Wunsch"},
+      {id:"aufbau",name:"Briefaufbau"},
+      {id:"freundlichkeit",name:"Freundliche und passende Sprache"},
+      {id:"begruendung",name:"Begründung"},
+      {id:"sprache",name:"Sätze, Rechtschreibung, Zeichensetzung"},
+      {id:"lesbarkeit",name:"Lesbarkeit und Gliederung"}],
+    nta:"sprache",ntaName:"Sprachliche Leistung (vollständige Sätze, Satzschlusszeichen)",
+    detect:d=>!d.app&&Array.isArray(d.students)&&d.students.some(s=>s.levels&&"situation" in s.levels),
+    max:()=>24,
+    points:(c,lv)=>lv,
+    bonus:s=>Math.max(0,Math.min(2,Number(s.survey)||0)),bonusName:"Umfrage-Bonus",
+    capTotal:false,
+    T:()=>ptsFromPct(24,{1:87,2:73,3:59,4:45,5:18},Math.ceil),
+    display:(p)=>{p=Number(p)||0;const t=[[24,"1+"],[22,"1"],[21,"1−"],[20,"2+"],[19,"2"],[18,"2−"],[17,"3+"],[16,"3"],[15,"3−"],[14,"4+"],[12,"4"],[11,"4−"],[10,"5+"],[6,"5"],[5,"5−"]];for(const[a,n]of t)if(p>=a)return n;return "6"},
+    flags:s=>[],variant:s=>""
+  },
+  "d5ur2-klassenarbeit":{
+    reihe:"Zootiere",title:"Zootiere · Klassenarbeit",short:"Zootiere",order:2,
+    criteria:[
+      {id:"K1",name:"K1 Informationen aus dem Material"},
+      {id:"K2",name:"K2 Aussehen beschreiben"},
+      {id:"K3",name:"K3 Informationen ordnen (Aufbau)"},
+      {id:"K4",name:"K4 Sachlich formulieren"},
+      {id:"K5",name:"K5 Verständliche Sätze"},
+      {id:"K6",name:"K6 Sprachliche Richtigkeit"},
+      {id:"K7",name:"K7 Schreibplan"}],
+    nta:"K6",ntaName:"K6 Satzgrenzen: Punkte am Satzende",
+    detect:d=>d.app==="d5ur2-klassenarbeit",
+    max:()=>100,
+    POINTS:{K1:[0,6,11,17,22],K2:[0,6,11,17,22],K3:[0,4,8,11,15],K4:[0,3,6,10,13],K5:[0,3,5,8,10],K6:[0,2,4,6,8],K7:[0,3,5,8,10]},
+    points(c,lv){return this.POINTS[c][lv]},
+    bonus:s=>[0,5,10].includes(Number(s.bonus))?Number(s.bonus):0,bonusName:"Besonderheiten",
+    capTotal:true,
+    T:()=>ptsFromPct(100,{1:80,2:66,3:50,4:40,5:18},Math.round),
+    display(p){return quarterDisplay(p,this.T(),100)},
+    flags:s=>[s.helps?.page&&"Hilfeseite",s.helps?.read&&"Vorlesen"].filter(Boolean),
+    variant:s=>s.variant||""
+  },
+  "d5ur3-klassenarbeit":{
+    reihe:"Märchen",title:"Märchen · Klassenarbeit",short:"Märchen",order:3,
+    criteria:[
+      {id:"K1",name:"K1 Aufbau"},
+      {id:"K2",name:"K2 Märchenmerkmale"},
+      {id:"K3",name:"K3 Schluss"},
+      {id:"K4",name:"K4 Sprache"},
+      {id:"K5",name:"K5 Verständlich"},
+      {id:"K6",name:"K6 Prüfen (Rechtschreibung, Zeichensetzung)"},
+      {id:"K7",name:"K7 Schreibplan"}],
+    nta:"K6",ntaName:"K6 Prüfen (NTA: Satzschlusszeichen, wörtliche Rede)",
+    detect:d=>d.app==="d5ur3-klassenarbeit",
+    max:()=>100,
+    POINTS:{K1:[0,5,9,14,18],K2:[0,6,11,17,22],K3:[0,4,7,11,14],K4:[0,5,9,14,18],K5:[0,3,6,8,11],K6:[0,2,4,5,7],K7:[0,3,5,8,10]},
+    points(c,lv){return this.POINTS[c][lv]},
+    bonus:s=>[0,5,10].includes(Number(s.bonus))?Number(s.bonus):0,bonusName:"Originelle Idee",
+    capTotal:true,
+    T:()=>ptsFromPct(100,{1:87,2:73,3:59,4:45,5:18},Math.round),
+    display(p){return quarterDisplay(p,this.T(),100)},
+    flags:s=>[s.rahmen&&"Schreibrahmen"].filter(Boolean),
+    variant:s=>s.variant||""
+  },
+  "d5ur3-lek":{
+    reihe:"Märchen",title:"Märchen · LEK (Fassung 3)",short:"Märchen LEK",order:3.5,
+    criteria:[
+      {id:"K1",name:"K1 Textmuster Märchen"},
+      {id:"K2",name:"K2 Figuren und Rollen"},
+      {id:"K3",name:"K3 Handlung"},
+      {id:"K4",name:"K4 Märchensprache"},
+      {id:"K5",name:"K5 Prüfen und verbessern"},
+      {id:"K6",name:"K6 Sprachliche Richtigkeit"}],
+    nta:"K6",ntaName:"K6 Satzgrenzen und Satzschlusszeichen",
+    detect:d=>d.app==="d5ur3-lek",
+    w:(a,c)=>(a.meta?.weights?.[c]===2?2:1),
+    max(a){return this.criteria.reduce((s,c)=>s+4*this.w(a,c.id),0)},
+    points(c,lv,a){return lv*this.w(a,c)},
+    bonus:s=>0,bonusName:"",
+    capTotal:false,
+    T(a){const M=this.max(a);return ptsFromPct(M,{1:87,2:73,3:59,4:45,5:18},x=>Math.ceil(x-1e-9))},
+    display(p,a){const M=this.max(a),T=this.T(a);const rows=[1,2,3,4,5,6].map(n=>({n,lo:n===6?0:T[n],hi:n===1?M:T[n-1]-1}));
+      const t=[];for(const r of rows){if(r.n===6){t.push([0,"6"]);continue}const b=r.hi-r.lo+1,d=b>=3?Math.max(1,Math.floor(b/3)):0;
+        if(d)t.push([r.hi-d+1,r.n+"+"],[r.lo+d,String(r.n)],[r.lo,r.n+"−"]);else t.push([r.lo,String(r.n)])}
+      for(const[ab,n]of t)if(p>=ab)return n;return "6"},
+    flags:s=>[s.helps?.page&&"Hilfeseite",s.helps?.read&&"Vorlesen"].filter(Boolean),
+    variant:s=>s.variant||""
+  }
+};
+
+/* Standard-Kompetenzbereiche und Zuordnung (in der App änderbar) */
+const DEFAULT_AREAS=[
+  {id:"inhalt",name:"Inhalt & Aufgabenbezug"},
+  {id:"aufbau",name:"Aufbau & Textmuster"},
+  {id:"ausdruck",name:"Sprache & Ausdruck"},
+  {id:"verstaendlich",name:"Verständlichkeit & Form"},
+  {id:"richtig",name:"Sprachrichtigkeit"},
+  {id:"planen",name:"Planen & Überarbeiten"}];
+const DEFAULT_MAPPING={
+  "d5ur1-lek1":{situation:"inhalt",begruendung:"inhalt",aufbau:"aufbau",freundlichkeit:"ausdruck",lesbarkeit:"verstaendlich",sprache:"richtig"},
+  "d5ur2-klassenarbeit":{K1:"inhalt",K2:"inhalt",K3:"aufbau",K4:"ausdruck",K5:"verstaendlich",K6:"richtig",K7:"planen"},
+  "d5ur3-klassenarbeit":{K1:"aufbau",K2:"inhalt",K3:"aufbau",K4:"ausdruck",K5:"verstaendlich",K6:"richtig",K7:"planen"},
+  "d5ur3-lek":{K1:"aufbau",K2:"inhalt",K3:"inhalt",K4:"ausdruck",K5:"planen",K6:"richtig"}
+};
+const SERIES=["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)","var(--s6)","#6A8599","#9E4E22"];
+const DASHES=["","6 4","2 3","8 3 2 3","",""];
+
+/* =====================================================================
+   2. Datenhaltung (nur localStorage dieses Geräts)
+   ===================================================================== */
+const STORE="d5_statistik_v1";
+function blankDB(){return {version:1,persons:[],arbeiten:[],areas:JSON.parse(JSON.stringify(DEFAULT_AREAS)),mapping:JSON.parse(JSON.stringify(DEFAULT_MAPPING)),ui:{}}}
+let DB=loadDB();
+function loadDB(){try{const d=JSON.parse(localStorage.getItem(STORE));if(d&&d.version===1){for(const k in DEFAULT_MAPPING)if(!d.mapping[k])d.mapping[k]={...DEFAULT_MAPPING[k]};return d}}catch(e){}return blankDB()}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(DB))}catch(e){alert("Speichern fehlgeschlagen: "+e.message)}}
+const uid=p=>p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const el=id=>document.getElementById(id);
+const esc=(s="")=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+const fmt=(x,d=2)=>x==null||isNaN(x)?"–":x.toFixed(d).replace(".",",");
+const fmtDate=d=>d?d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4):"–";
+function toast(msg){const t=el("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3500)}
+
+/* =====================================================================
+   3. Rechnen
+   ===================================================================== */
+function prof(a){return PROFILES[a.profile]}
+function isRated(r,a){const P=prof(a);return P.criteria.some(c=>clampLv(r.levels[c.id])>0)||P.bonus(r.raw||r)>0}
+function calc(r,a){
+  const P=prof(a),M=P.max(a),T=P.T(a);
+  const base=P.criteria.reduce((s,c)=>s+P.points(c.id,clampLv(r.levels[c.id]),a),0);
+  const bonus=P.bonus(r.raw||r);
+  let total=base+bonus; if(P.capTotal)total=Math.min(M,total);
+  const grade=gradeFromT(total,T);
+  return {base,bonus,total,max:M,pct:Math.min(100,total/M*100),grade,display:P.display(total,a),nw:notenwert(total,T,M)};
+}
+/* Stufenloser Notenwert mit dem Schlüssel der jeweiligen Arbeit:
+   Untergrenze einer Note g entspricht g+0,5, Obergrenze nähert sich g−0,5.
+   Note 1 läuft von 1,5 bis 1,0 (volle Punktzahl), Note 6 von 5,5 bis 6,0 (0 Punkte). */
+function notenwert(p,T,M){
+  p=Math.min(p,M);const g=gradeFromT(p,T);
+  if(g===1)return M===T[1]?1:1.5-0.5*(p-T[1])/(M-T[1]);
+  if(g===6)return 6-0.5*p/T[5];
+  return g+0.5-(p-T[g])/(T[g-1]-T[g]);
+}
+function gradeOfValue(x){return x<=1.5?1:Math.min(6,Math.ceil(x-0.5))}
+function tendency(x){
+  const g=gradeOfValue(x);if(g===6)return "6";
+  const lo=g===1?1:g-0.5,hi=g+0.5,span=hi-lo;
+  if(x<lo+span/4)return g+"+";if(x>hi-span/4)return g+"−";return String(g);
+}
+function noteText(x){return x==null?"–":tendency(x)+" ("+fmt(x)+")"}
+
+function arbeitenSorted(){return DB.arbeiten.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")||prof(a).order-prof(b).order)}
+function recordsOf(pid,a){return a.records.filter(r=>r.personId===pid&&!r.ignored)}
+function recordFor(pid,a){const rs=recordsOf(pid,a).filter(r=>isRated(r,a));if(!rs.length)return null;return rs.sort((x,y)=>(y.updatedAt||"").localeCompare(x.updatedAt||""))[0]}
+function overall(pid){
+  let sw=0,s=0,n=0;
+  for(const a of DB.arbeiten){if(!a.counts)continue;const r=recordFor(pid,a);if(!r)continue;const w=Number(a.weight)||0;if(w<=0)continue;s+=calc(r,a).nw*w;sw+=w;n++}
+  return sw?{value:s/sw,n}:null;
+}
+/* Kompetenzbereich: Mittel der Stufen der zugeordneten Kriterien */
+function areaCrits(a,areaId){return prof(a).criteria.filter(c=>DB.mapping[a.profile]?.[c.id]===areaId).map(c=>c.id)}
+function areaValue(r,a,areaId,forMean){
+  const P=prof(a);let ids=areaCrits(a,areaId);
+  const ntaHit=r.lrsNta&&ids.includes(P.nta);
+  if(forMean&&r.lrsNta)ids=ids.filter(id=>id!==P.nta);
+  if(!ids.length)return {v:null,nta:ntaHit};
+  return {v:ids.reduce((s,id)=>s+clampLv(r.levels[id]),0)/ids.length,nta:ntaHit};
+}
+function levelMean(r,a,forMean){const P=prof(a);let ids=P.criteria.map(c=>c.id);if(forMean&&r.lrsNta)ids=ids.filter(i=>i!==P.nta);return ids.reduce((s,i)=>s+clampLv(r.levels[i]),0)/ids.length}
+
+/* Klassenfilter */
+function classes(){const s=new Set(DB.persons.map(p=>p.className||"").filter(Boolean));return [...s].sort()}
+function visiblePersons(){const c=DB.ui.cls||"";return DB.persons.filter(p=>!c||p.className===c).sort((a,b)=>a.name.localeCompare(b.name,"de"))}
+function ratedRecords(a){const vis=new Set(visiblePersons().map(p=>p.id));const out=[];for(const p of visiblePersons()){const r=recordFor(p.id,a);if(r)out.push(r)}return out}
+
+/* =====================================================================
+   4. Namensabgleich
+   ===================================================================== */
+function norm(s){return String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")
+  .normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z.]+/g," ").replace(/\./g,". ").replace(/\s+/g," ").trim()}
+function tokens(s){return norm(s).split(" ").filter(Boolean)}
+function jaro(a,b){if(a===b)return 1;const la=a.length,lb=b.length;if(!la||!lb)return 0;const md=Math.max(0,Math.floor(Math.max(la,lb)/2)-1);
+  const ma=new Array(la).fill(false),mb=new Array(lb).fill(false);let m=0;
+  for(let i=0;i<la;i++){for(let j=Math.max(0,i-md);j<Math.min(lb,i+md+1);j++){if(!mb[j]&&a[i]===b[j]){ma[i]=mb[j]=true;m++;break}}}
+  if(!m)return 0;let t=0,k=0;for(let i=0;i<la;i++)if(ma[i]){while(!mb[k])k++;if(a[i]!==b[k])t++;k++}
+  return (m/la+m/lb+(m-t/2)/m)/3}
+function jw(a,b){const j=jaro(a,b);let p=0;while(p<4&&a[p]&&a[p]===b[p])p++;return j+p*0.1*(1-j)}
+function tokSim(x,y){
+  const ix=x.endsWith("."),iy=y.endsWith(".");
+  if(ix||iy){const a=x.replace(".",""),b=y.replace(".","");if(ix&&iy)return a===b?0.9:0;return (ix?b.startsWith(a):a.startsWith(b))?0.9:0}
+  return jw(x,y)}
+function nameScore(a,b){
+  const A=tokens(a),B=tokens(b);if(!A.length||!B.length)return 0;
+  if(A.join(" ")===B.join(" "))return 1;
+  const ja=A.join("").replace(/\./g,""),jb=B.join("").replace(/\./g,"");
+  let best=ja===jb?0.98:0;
+  const [S,L]=A.length<=B.length?[A,B]:[B,A];
+  const align=(S,L)=>{const used=new Set();let sum=0;const sc=[];for(const t of S){let bi=-1,bv=0;L.forEach((u,i)=>{if(used.has(i))return;const v=tokSim(t,u);if(v>bv){bv=v;bi=i}});if(bi>=0)used.add(bi);sum+=bv;sc.push(bv)}return {avg:sum/S.length,min:Math.min(...sc)}};
+  const al=align(S,L);
+  let ts=al.avg;
+  if(al.min<0.8)ts=Math.min(ts,0.4+al.min*0.4); // ein Teil passt gar nicht
+  if(S.length<L.length)ts*=0.93+0.04*(S.length/L.length); // fehlender Nachname / zweiter Vorname
+  const first=tokSim(A[0],B[0]);
+  if(first<0.8&&S.length===L.length)ts*=0.9; // Rufname verschieden
+  best=Math.max(best,ts,jw(ja,jb)*0.95);
+  return Math.min(1,best);
+}
+function personScore(name,cls,p){
+  let s=nameScore(name,p.name);
+  for(const al of p.aliases||[])s=Math.max(s,norm(al)===norm(name)?1:nameScore(name,al));
+  if(cls&&p.className&&cls!==p.className)s-=0.12;
+  return Math.max(0,s);
+}
+function candidates(name,cls){return DB.persons.map(p=>({p,s:personScore(name,cls,p)})).sort((x,y)=>y.s-x.s)}
+
+/* =====================================================================
+   5. Import
+   ===================================================================== */
+el("importBtn").onclick=()=>el("fileInput").click();
+el("fileInput").onchange=async e=>{const files=[...e.target.files];e.target.value="";for(const f of files)await importFile(f)};
+async function importFile(file){
+  let data;try{data=JSON.parse(await file.text())}catch(e){alert(file.name+": Die Datei ist keine gültige JSON-Datei.");return}
+  if(data&&data.kind==="d5-statistik-sicherung"){restoreBackup(data);return}
+  const pid=Object.keys(PROFILES).find(k=>PROFILES[k].detect(data));
+  if(!pid){alert(file.name+": Das Format wurde nicht erkannt. Unterstützt werden die Sicherungen der Auswertungsapps Wunschbriefe (LEK 1), Zootiere (Klassenarbeit) und Märchen (Klassenarbeit, LEK).");return}
+  const P=PROFILES[pid];
+  const recs=data.students.map(s=>({srcId:s.id||uid("src"),rawName:String(s.name||"").trim(),className:String(s.className||"").trim(),date:s.date||"",
+    lrsNta:!!s.lrsNta,levels:Object.fromEntries(P.criteria.map(c=>[c.id,clampLv(s.levels?.[c.id])])),
+    raw:{survey:s.survey,bonus:s.bonus,helps:s.helps,rahmen:s.rahmen},variant:P.variant(s),flags:P.flags(s),
+    updatedAt:s.updatedAt||"",personId:null,ignored:!String(s.name||"").trim(),auto:false}));
+  const same=DB.arbeiten.filter(a=>a.profile===pid);
+  let target=null;
+  if(same.length){target=await chooseTarget(file.name,P,same)}
+  if(target===undefined)return;
+  let a;
+  if(target){
+    a=target;
+    for(const r of recs){const old=a.records.find(o=>o.srcId===r.srcId);
+      if(old){Object.assign(old,{...r,personId:old.personId,ignored:old.ignored||r.ignored,auto:old.auto})}else a.records.push(r)}
+    if(pid==="d5ur3-lek"&&data.weights)a.meta={...(a.meta||{}),weights:data.weights};
+  }else{
+    const dates={};recs.forEach(r=>{if(r.date)dates[r.date]=(dates[r.date]||0)+1});
+    const date=Object.entries(dates).sort((x,y)=>y[1]-x[1])[0]?.[0]||(data.exportedAt||"").slice(0,10);
+    a={id:uid("a"),profile:pid,title:P.title,date,weight:1,counts:true,fileName:file.name,importedAt:new Date().toISOString(),meta:pid==="d5ur3-lek"?{weights:data.weights||{}}:{},records:recs};
+    DB.arbeiten.push(a);
+  }
+  const open=a.records.filter(r=>!r.personId&&!r.ignored);
+  const firstImport=!DB.persons.length;
+  const review=[];
+  for(const r of open){
+    if(firstImport){const p=newPerson(r.rawName,r.className);r.personId=p.id;r.auto=true;continue}
+    const c=candidates(r.rawName,r.className).filter(x=>!a.records.some(o=>o!==r&&o.personId===x.p.id&&!o.ignored));
+    const best=c[0],second=c[1];
+    if(best&&best.s>=0.9&&(!second||best.s-second.s>=0.06)){link(r,best.p);r.auto=true}
+    else review.push(r);
+  }
+  save();
+  if(review.length)openMatchDialog(a,review,true);
+  else{toast(`${P.title}: ${open.length} Datensätze übernommen${firstImport?" (Personenliste angelegt)":", alle Namen eindeutig zugeordnet"}.`);render()}
+}
+function newPerson(name,cls){const p={id:uid("p"),name,className:cls||"",aliases:[name]};DB.persons.push(p);return p}
+function link(r,p){r.personId=p.id;const tn=tokens(r.rawName),tp=tokens(p.name);if(tn.length>tp.length&&!r.rawName.includes(",")&&!/\.$/.test(r.rawName.trim())&&nameScore(r.rawName,p.name)>=0.85)p.name=r.rawName;if(!p.aliases.some(x=>norm(x)===norm(r.rawName)))p.aliases.push(r.rawName);if(!p.className&&r.className)p.className=r.className}
+function chooseTarget(fname,P,same){
+  return new Promise(res=>{
+    openDialog("Bestehende Arbeit gefunden",`<p><b>${esc(fname)}</b> ist eine Auswertung vom Typ <b>${esc(P.title)}</b>. Davon gibt es schon ${same.length===1?"eine Arbeit":same.length+" Arbeiten"}.</p>
+      <p class="hint">„Aktualisieren“ ersetzt die Bewertungen der Kinder, die schon importiert sind (Zuordnungen bleiben erhalten), und ergänzt neue Kinder, z. B. eine Parallelklasse. „Neue Arbeit“ ist für eine zweite, eigenständige Arbeit gleichen Typs.</p>
+      ${same.map(a=>`<label class="row" style="margin:6px 0"><input type="radio" name="tgt" value="${a.id}" ${a===same[0]?"checked":""}> In <b>${esc(a.title)}</b> (${fmtDate(a.date)}) aktualisieren</label>`).join("")}
+      <label class="row" style="margin:6px 0"><input type="radio" name="tgt" value="new"> Als neue Arbeit anlegen</label>`,
+      [["Abbrechen","sec",()=>{closeDialog();res(undefined)}],["Übernehmen","cta",()=>{const v=document.querySelector("input[name=tgt]:checked").value;closeDialog();res(v==="new"?null:DB.arbeiten.find(a=>a.id===v))}]],()=>res(undefined));
+  });
+}
+
+/* Zuordnungsdialog */
+function openMatchDialog(a,list,fromImport){
+  const P=prof(a);
+  const rows=list.map((r,i)=>{
+    const taken=new Set(a.records.filter(o=>!list.includes(o)&&o.personId&&!o.ignored).map(o=>o.personId));
+    const c=candidates(r.rawName,r.className).filter(x=>!taken.has(x.p.id)).slice(0,6);
+    const cur=r.personId;const best=c[0];
+    const pre=cur||(best&&best.s>=0.7?best.p.id:"__new");
+    const opts=c.map(x=>`<option value="${x.p.id}" ${pre===x.p.id?"selected":""}>${esc(x.p.name)}${x.p.className?" ("+esc(x.p.className)+")":""} · ${Math.round(x.s*100)} %</option>`).join("")
+      +(cur&&!c.some(x=>x.p.id===cur)?`<option value="${cur}" selected>${esc(DB.persons.find(p=>p.id===cur)?.name||"?")}</option>`:"")
+      +`<optgroup label="Weitere">`+DB.persons.filter(p=>!c.some(x=>x.p.id===p.id)&&p.id!==cur&&!taken.has(p.id)).sort((x,y)=>x.name.localeCompare(y.name,"de")).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")+`</optgroup>`
+      +`<option value="__new" ${pre==="__new"?"selected":""}>➕ neue Person anlegen</option><option value="__ign" ${r.ignored?"selected":""}>✕ ignorieren</option>`;
+    const s=best?best.s:0,cls=s>=0.9?"hi":s>=0.7?"mid":"lo";
+    return `<tr class="match-row"><td><b>${esc(r.rawName||"(ohne Namen)")}</b><br><span class="muted" style="font-size:.78rem">${esc(r.className||"")} ${isRated(r,a)?"":"· nicht bewertet"}</span></td>
+      <td><span class="score ${cls}">${best?Math.round(s*100)+" %":"–"}</span></td><td><select data-i="${i}">${opts}</select></td></tr>`}).join("");
+  openDialog(fromImport?"Namen zuordnen · "+P.title:"Zuordnung prüfen · "+a.title,
+    `<p class="hint">${fromImport?"Diese Namen konnten nicht eindeutig zugeordnet werden. ":""}Der Prozentwert zeigt die Ähnlichkeit zum besten Treffer. Vorschläge ab 70 % sind vorausgewählt. Bestätigte Schreibweisen merkt sich die App für spätere Importe.</p>
+     <div class="tablewrap"><table><thead><tr><th>Name in der Datei</th><th>Treffer</th><th>Zuordnen zu</th></tr></thead><tbody>${rows}</tbody></table></div>`,
+    [["Abbrechen","sec",()=>{closeDialog();render()}],["Zuordnung speichern","cta",()=>{
+      const sels=[...el("dlgBody").querySelectorAll("select[data-i]")];
+      const chosen={};const taken=new Set(a.records.filter(o=>!list.includes(o)&&o.personId&&!o.ignored).map(o=>o.personId));
+      for(const s of sels){const v=s.value;if(v.startsWith("__"))continue;if(chosen[v]||taken.has(v)){alert("Zwei Datensätze dieser Arbeit sind derselben Person zugeordnet ("+(DB.persons.find(p=>p.id===v)?.name)+"). Bitte korrigieren.");return}chosen[v]=1}
+      for(const s of sels){const r=list[+s.dataset.i];const v=s.value;r.auto=false;
+        if(v==="__ign"){r.ignored=true;r.personId=null}
+        else if(v==="__new"){r.ignored=false;link(r,newPerson(r.rawName,r.className))}
+        else{r.ignored=false;link(r,DB.persons.find(p=>p.id===v))}}
+      // Konflikte mit bereits zugeordneten Datensätzen derselben Arbeit prüfen
+      save();closeDialog();render();toast("Zuordnung gespeichert.")}]]);
+}
+
+/* Dialog-Helfer */
+let dlgOnCancel=null;
+function openDialog(title,body,buttons,onCancel){el("dlgTitle").textContent=title;el("dlgBody").innerHTML=body;const f=el("dlgFoot");f.innerHTML="";
+  for(const[t,c,fn]of buttons){const b=document.createElement("button");b.className="btn "+c;b.type="button";b.textContent=t;b.onclick=fn;f.appendChild(b)}
+  dlgOnCancel=onCancel||null;el("dlg").showModal()}
+function closeDialog(){dlgOnCancel=null;el("dlg").close()}
+el("dlgClose").onclick=()=>{const c=dlgOnCancel;closeDialog();if(c)c();render()};
+el("dlg").addEventListener("cancel",()=>{const c=dlgOnCancel;dlgOnCancel=null;if(c)c()});
+
+/* =====================================================================
+   6. Diagramme (SVG, ohne externe Bibliotheken)
+   ===================================================================== */
+let chartN=0;
+function lineChart({xLabels,series,yMax=4,yTicks=LEVEL_SHORT,height=260,showLegend=true}){
+  const id="c"+(++chartN),W=1080,H=height,ml=96,mr=16,mt=12,mb=46,pw=W-ml-mr,ph=H-mt-mb;
+  const n=xLabels.length,xs=i=>ml+(n===1?pw/2:pw*(0.06+0.88*i/(n-1))),ys=v=>mt+ph-(v/yMax)*ph;
+  let g="";
+  yTicks.forEach((t,i)=>{const y=ys(i);g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="${i===2?"#B9C6D0":"#E6EBEF"}" stroke-width="1" ${i===2?'stroke-dasharray="4 3"':""}/><text x="${ml-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#5A6A78">${esc(t)}</text>`});
+  xLabels.forEach((l,i)=>{const x=xs(i);const parts=String(l).split("\n");g+=`<text x="${x}" y="${H-mb+18}" text-anchor="middle" font-size="11.5" fill="#1E2A35" font-weight="600">${esc(parts[0])}</text>`+(parts[1]?`<text x="${x}" y="${H-mb+33}" text-anchor="middle" font-size="10.5" fill="#5A6A78">${esc(parts[1])}</text>`:"")});
+  series.forEach((s,si)=>{let d="",pen=false;s.values.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+xs(i).toFixed(1)+","+ys(v).toFixed(1)+" ";pen=true});
+    if(d)g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||2}" stroke-dasharray="${s.dash||""}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.values.forEach((v,i)=>{if(v==null)return;const mk=s.marked?.[i];
+      g+=mk?`<circle cx="${xs(i)}" cy="${ys(v)}" r="5" fill="#fff" stroke="${s.color}" stroke-width="2.2"/><text x="${xs(i)+7}" y="${ys(v)-6}" font-size="9.5" font-weight="700" fill="#9E4E22">NTA</text>`
+        :`<circle cx="${xs(i)}" cy="${ys(v)}" r="${s.r||4.2}" fill="${s.color}" stroke="#fff" stroke-width="2"/>`})});
+  // Hover-Spalten
+  xLabels.forEach((l,i)=>{const x=xs(i),w=n===1?pw:pw*0.88/(Math.max(1,n-1));g+=`<rect class="hov" data-i="${i}" x="${x-w/2}" y="${mt}" width="${w}" height="${ph}" fill="transparent"/>`});
+  const legend=showLegend?`<div class="legend">${series.map(s=>`<span><i style="background:${s.color};${s.dash?"background:repeating-linear-gradient(90deg,"+s.color+" 0 4px,transparent 4px 7px)":""}"></i>${esc(s.name)}</span>`).join("")}</div>`:"";
+  setTimeout(()=>{const box=el(id);if(!box)return;const tip=box.querySelector(".tip");box.querySelectorAll(".hov").forEach(r=>{
+    r.addEventListener("mousemove",ev=>{const i=+r.dataset.i;tip.innerHTML=`<b>${esc(String(xLabels[i]).replace("\n"," · "))}</b>`+series.map(s=>`<div class="r"><span><i style="background:${s.color}"></i>${esc(s.name)}</span><b style="margin:0">${s.values[i]==null?"–":fmt(s.values[i],1)}${s.marked?.[i]?" (NTA)":""}</b></div>`).join("");
+      tip.style.display="block";const bb=box.getBoundingClientRect();let left=ev.clientX-bb.left+14;if(left+190>bb.width)left=ev.clientX-bb.left-200;tip.style.left=left+"px";tip.style.top=(ev.clientY-bb.top+10)+"px"});
+    r.addEventListener("mouseleave",()=>tip.style.display="none")})},0);
+  return `${legend}<div class="chartbox" id="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Liniendiagramm">${g}</svg><div class="tip"></div></div>`;
+}
+function gradeBars(counts,title){ // counts {1..6}
+  const W=240,H=120,ml=6,mb=22,mt=16,max=Math.max(1,...Object.values(counts)),bw=(W-ml*2)/6;
+  let g="";[1,2,3,4,5,6].forEach((n,i)=>{const v=counts[n]||0,h=(H-mb-mt)*v/max,x=ml+i*bw+3,y=H-mb-h;
+    g+=`<rect x="${x}" y="${y}" width="${bw-6}" height="${Math.max(h,0)}" rx="4" fill="${n<=4?"#3E5668":"#D97A4A"}"><title>Note ${n}: ${v}</title></rect>`+
+      `<text x="${x+(bw-6)/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#1E2A35" font-weight="700">${n}</text>`+(v?`<text x="${x+(bw-6)/2}" y="${y-4}" text-anchor="middle" font-size="10.5" fill="#5A6A78">${v}</text>`:"")});
+  return `<div class="pbox"><h4>${esc(title)}</h4><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg></div>`;
+}
+const lvCell=(v,nta)=>`<span class="lv lv${v}${nta?" lvx":""}" title="${LEVEL_NAMES[v]}${nta?" · mit Nachteilsausgleich bewertet":""}">${v}</span>`;
+const lvLegend=`<div class="legend">${LEVEL_NAMES.map((n,i)=>`<span><i class="sq lv${i}"></i>${i} ${n}</span>`).join("")}<span><i class="sq lvx"></i>LRS-NTA-Kriterium</span></div>`;
+
+/* =====================================================================
+   7. Ansichten
+   ===================================================================== */
+let TAB=DB.ui.tab||"klasse";
+el("tabs").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;TAB=b.dataset.tab;DB.ui.tab=TAB;save();render()};
+el("classFilter").onchange=e=>{DB.ui.cls=e.target.value;save();render()};
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===TAB));
+  const cs=classes();el("classFilter").innerHTML=`<option value="">alle</option>`+cs.map(c=>`<option ${DB.ui.cls===c?"selected":""}>${esc(c)}</option>`).join("");
+  if(DB.ui.cls&&!cs.includes(DB.ui.cls))DB.ui.cls="";
+  const v=el("view");
+  if(!DB.arbeiten.length&&TAB!=="einstellungen"){v.innerHTML=welcome();bindDrop();return}
+  v.innerHTML=({klasse:viewKlasse,profil:viewProfil,noten:viewNoten,arbeiten:viewArbeiten,personen:viewPersonen,einstellungen:viewSettings}[TAB]||viewKlasse)();
+  bindDrop();bindView();
+}
+function welcome(){return `<div class="card" style="max-width:760px;margin:30px auto">
+  <h2>Willkommen</h2><p class="hint">Importiere die Sicherungsdateien („Sicherung exportieren“) aus den Auswertungsapps. Die erste Datei legt die Personenliste an; spätere Dateien werden über die Namen zugeordnet. Unsichere Treffer bestätigst du.</p>
+  <div class="drop" id="drop">JSON-Dateien hierher ziehen oder <b>klicken</b><br><span class="muted" style="font-size:.85rem">Wunschbriefe · LEK 1 &nbsp;|&nbsp; Zootiere · Klassenarbeit &nbsp;|&nbsp; Märchen · Klassenarbeit (und LEK F3)</span></div>
+  <p class="hint" style="margin-top:12px">Eine vorhandene Gesamtsicherung dieser App kannst du genauso importieren.</p></div>`}
+function bindDrop(){const d=el("drop");if(!d)return;d.onclick=()=>el("fileInput").click();
+  d.ondragover=e=>{e.preventDefault();d.classList.add("over")};d.ondragleave=()=>d.classList.remove("over");
+  d.ondrop=async e=>{e.preventDefault();d.classList.remove("over");for(const f of e.dataTransfer.files)await importFile(f)}}
+
+/* --- Klassenstatistik --- */
+function viewKlasse(){
+  const AS=arbeitenSorted(),ps=visiblePersons();
+  const ov=ps.map(p=>overall(p.id)).filter(Boolean);
+  const avg=ov.length?ov.reduce((s,o)=>s+o.value,0)/ov.length:null;
+  const crit=ov.filter(o=>gradeOfValue(o.value)>=5).length;
+  const xl=AS.map(a=>prof(a).short+"\n"+fmtDate(a.date));
+  const series=DB.areas.map((ar,i)=>({name:ar.name,color:SERIES[i%SERIES.length],dash:DASHES[i]||"",values:AS.map(a=>{
+    const vals=ratedRecords(a).map(r=>areaValue(r,a,ar.id,true).v).filter(v=>v!=null);return vals.length?vals.reduce((s,v)=>s+v,0)/vals.length:null})}));
+  series.push({name:"Gesamtniveau (alle Kriterien)",color:"#1E2A35",width:2.6,dash:"",r:4.8,values:AS.map(a=>{const rs=ratedRecords(a);return rs.length?rs.reduce((s,r)=>s+levelMean(r,a,true),0)/rs.length:null})});
+  // Notenverteilungen
+  const dist=AS.map(a=>{const c={};ratedRecords(a).forEach(r=>{const g=calc(r,a).grade;c[g]=(c[g]||0)+1});return gradeBars(c,prof(a).short+" ("+fmtDate(a.date)+")")});
+  const cg={};ov.forEach(o=>{const g=gradeOfValue(o.value);cg[g]=(cg[g]||0)+1});dist.push(gradeBars(cg,"Gesamtnote schriftlich"));
+  // Förderbedarf: jüngste Arbeit des Kindes, Bereich unter Mindeststandard
+  const need=[];
+  for(const p of ps){const last=[...AS].reverse().find(a=>recordFor(p.id,a));if(!last)continue;const r=recordFor(p.id,last);
+    const low=DB.areas.map(ar=>({ar,...areaValue(r,last,ar.id,false)})).filter(x=>x.v!=null&&x.v<2);
+    const o=overall(p.id);
+    if(low.length||(o&&gradeOfValue(o.value)>=5))need.push({p,last,low,o})}
+  // Tabelle der Klassenmittel
+  const meanTable=`<table><thead><tr><th>Bereich</th>${AS.map(a=>`<th class="num">${esc(prof(a).short)}<br><span style="font-weight:500">${fmtDate(a.date)}</span></th>`).join("")}</tr></thead><tbody>
+    ${series.map(s=>`<tr><td>${esc(s.name)}</td>${s.values.map(v=>`<td class="num">${fmt(v,2)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const selA=DB.ui.heatA&&DB.arbeiten.find(a=>a.id===DB.ui.heatA)||AS[AS.length-1];
+  return `<div class="kpis">
+    <div class="kpi"><b>${ps.length}</b><span>Kinder${DB.ui.cls?" in "+esc(DB.ui.cls):""}</span></div>
+    <div class="kpi"><b>${AS.length}</b><span>importierte Arbeiten</span></div>
+    <div class="kpi"><b>${avg==null?"–":fmt(avg)}</b><span>Ø Gesamtnote schriftlich</span></div>
+    <div class="kpi"><b>${crit}</b><span>Kinder mit Gesamt 5 oder 6</span></div></div>
+  <div class="card"><h2>Kompetenzentwicklung der Klasse</h2><p class="hint">Mittlere Stufe je übergreifendem Bereich (0 = nicht vorhanden … 4 = Leistungsstandard). Die gestrichelte Linie markiert den Mindeststandard. Kinder mit LRS-Nachteilsausgleich zählen beim ersetzten Sprachrichtigkeits-Kriterium nicht ins Mittel.</p>
+    ${lineChart({xLabels:xl,series,height:330})}
+    <details style="margin-top:8px"><summary class="muted" style="cursor:pointer">Werte als Tabelle</summary><div class="tablewrap" style="margin-top:6px">${meanTable}</div></details></div>
+  <div class="card"><h2>Notenverteilungen</h2><p class="hint">Je Arbeit die Note nach dem Schlüssel dieser Arbeit; rechts die Verteilung der schriftlichen Gesamtnote.</p><div class="profiles">${dist.join("")}</div></div>
+  <div class="card"><h2>Förderbedarf</h2><p class="hint">Kinder, die in ihrer jüngsten Arbeit in einem Bereich unter dem Mindeststandard liegen (Ø Stufe unter 2), oder deren schriftliche Gesamtnote 5 oder 6 ist.</p>
+    ${need.length?`<div class="tablewrap"><table><thead><tr><th>Name</th><th>jüngste Arbeit</th><th>Bereiche unter Mindeststandard</th><th class="num">Gesamt</th></tr></thead><tbody>
+    ${need.map(x=>`<tr><td><a href="#" data-goto="${x.p.id}">${esc(x.p.name)}</a></td><td>${esc(prof(x.last).short)}</td><td>${x.low.map(l=>`<span class="tag warn">${esc(l.ar.name)} · ${fmt(l.v,1)}${l.nta?" (NTA)":""}</span>`).join("")||"–"}</td><td class="num grade">${x.o?noteText(x.o.value):"–"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Keine Einträge.</p>`}</div>
+  <div class="card"><h2>Originalprofile je Arbeit</h2><p class="hint">Die Kriterien der Arbeit, so wie sie in der Auswertungsapp bewertet wurden.</p>
+    <div class="row" style="margin-bottom:8px"><label>Arbeit <select class="in" id="heatSel">${AS.map(a=>`<option value="${a.id}" ${a===selA?"selected":""}>${esc(a.title)} · ${fmtDate(a.date)}</option>`).join("")}</select></label></div>
+    ${lvLegend}${heatTable(selA)}</div>`;
+}
+function heatTable(a){
+  if(!a)return "";const P=prof(a);const ps=visiblePersons().map(p=>({p,r:recordFor(p.id,a)})).filter(x=>x.r);
+  const means=P.criteria.map(c=>{const v=ps.filter(x=>!(x.r.lrsNta&&c.id===P.nta)).map(x=>clampLv(x.r.levels[c.id]));return v.length?v.reduce((s,y)=>s+y,0)/v.length:null});
+  return `<div class="tablewrap"><table><thead><tr><th>Name</th>${P.criteria.map(c=>`<th class="num" title="${esc(c.name)}">${esc(c.name.length>22?c.name.slice(0,20)+"…":c.name)}</th>`).join("")}<th class="num">Punkte</th><th class="num">%</th><th class="num">Note</th></tr></thead><tbody>
+  ${ps.map(({p,r})=>{const m=calc(r,a);return `<tr><td><a href="#" data-goto="${p.id}">${esc(p.name)}</a> ${r.lrsNta?'<span class="tag nta">NTA</span>':""}${r.flags.map(f=>`<span class="tag">${esc(f)}</span>`).join("")}</td>${P.criteria.map(c=>`<td class="num">${lvCell(clampLv(r.levels[c.id]),r.lrsNta&&c.id===P.nta)}</td>`).join("")}<td class="num">${m.total}${m.bonus?` <span class="muted">(+${m.bonus})</span>`:""}</td><td class="num">${fmt(m.pct,0)}</td><td class="num grade">${m.display}</td></tr>`}).join("")}
+  <tr style="background:var(--slate-ghost)"><td><b>Klassenmittel</b></td>${means.map(v=>`<td class="num"><b>${fmt(v,1)}</b></td>`).join("")}<td colspan="3"></td></tr></tbody></table></div>`;
+}
+
+/* --- Schülerprofil --- */
+function viewProfil(){
+  const ps=visiblePersons();if(!ps.length)return `<div class="empty">Keine Personen.</div>`;
+  let cur=ps.find(p=>p.id===DB.ui.person)||ps[0];DB.ui.person=cur.id;
+  const q=(DB.ui.q||"").toLowerCase();
+  const list=ps.filter(p=>!q||norm(p.name).includes(norm(q))||(p.aliases||[]).some(a=>norm(a).includes(norm(q))));
+  return `<div class="split"><aside class="plist"><input id="pSearch" placeholder="Name suchen …" value="${esc(DB.ui.q||"")}">
+    ${list.map(p=>{const o=overall(p.id);return `<div class="pitem ${p===cur?"active":""}" data-person="${p.id}"><span>${esc(p.name)}</span><span class="grade" style="font-size:.85rem">${o?tendency(o.value):"–"}</span></div>`}).join("")}</aside>
+    <section><div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn sec" id="printOne">Profil drucken / PDF</button><button class="btn" id="printAll">Alle Profile drucken (${ps.length})</button></div>
+    ${profileHTML(cur,false)}</section></div>`;
+}
+function profileHTML(p,forPrint){
+  const AS=arbeitenSorted().filter(a=>recordFor(p.id,a)||recordsOf(p.id,a).length);
+  const o=overall(p.id);
+  const rows=AS.map(a=>{const r=recordFor(p.id,a);if(!r)return `<tr><td>${esc(a.title)}</td><td>${fmtDate(a.date)}</td><td colspan="5" class="muted">nicht bewertet / nicht mitgeschrieben</td></tr>`;
+    const m=calc(r,a);return `<tr><td>${esc(a.title)}${r.variant?` <span class="muted">· ${esc(r.variant)}</span>`:""}<br>${r.lrsNta?'<span class="tag nta">LRS-NTA</span>':""}${r.flags.map(f=>`<span class="tag">${esc(f)}</span>`).join("")}${!a.counts?'<span class="tag">zählt nicht</span>':""}</td><td>${fmtDate(r.date||a.date)}</td>
+      <td class="num">${m.total} / ${m.max}${m.bonus?` <span class="muted">(inkl. ${m.bonus} ${esc(prof(a).bonusName)})</span>`:""}</td><td class="num">${fmt(m.pct,0)} %</td><td class="num grade">${m.display}</td><td class="num">${fmt(m.nw)}</td><td class="num">${a.counts?fmt(Number(a.weight),1):"–"}</td></tr>`}).join("");
+  const RA=AS.filter(a=>recordFor(p.id,a));
+  const xl=RA.map(a=>prof(a).short+"\n"+fmtDate(a.date));
+  const series=DB.areas.map((ar,i)=>{const vals=RA.map(a=>areaValue(recordFor(p.id,a),a,ar.id,false));return {name:ar.name,color:SERIES[i%SERIES.length],dash:DASHES[i]||"",values:vals.map(v=>v.v),marked:vals.map(v=>v.nta)}});
+  series.push({name:"Gesamtniveau",color:"#1E2A35",width:2.6,r:4.8,values:RA.map(a=>levelMean(recordFor(p.id,a),a,false))});
+  // Vergleich mit Klassenmittel als Tabelle
+  const cmp=`<table><thead><tr><th>Bereich</th>${RA.map(a=>`<th class="num">${esc(prof(a).short)}</th>`).join("")}</tr></thead><tbody>${DB.areas.map(ar=>`<tr><td>${esc(ar.name)}</td>${RA.map(a=>{const v=areaValue(recordFor(p.id,a),a,ar.id,false);
+      const cls=ratedRecords(a).map(r=>areaValue(r,a,ar.id,true).v).filter(x=>x!=null);const cm=cls.length?cls.reduce((s,x)=>s+x,0)/cls.length:null;
+      return `<td class="num">${v.v==null?"–":fmt(v.v,1)}${v.nta?"*":""} <span class="muted" style="font-size:.78rem">(Kl. ${fmt(cm,1)})</span></td>`}).join("")}</tr>`).join("")}</tbody></table>`;
+  const boxes=RA.map(a=>{const r=recordFor(p.id,a),P=prof(a);return `<div class="pbox"><h4>${esc(a.title)}</h4><div class="critrows">${P.criteria.map(c=>{const nta=r.lrsNta&&c.id===P.nta;return `<span>${esc(nta?P.ntaName:c.name)}</span>${lvCell(clampLv(r.levels[c.id]),nta)}`}).join("")}</div></div>`}).join("");
+  return `<div class="card">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="font-size:1.35rem">${esc(p.name)}</h2><span class="muted">${esc(p.className||"")}${(p.aliases||[]).filter(a=>a!==p.name).length&&!forPrint?" · auch: "+esc(p.aliases.filter(a=>a!==p.name).join(", ")):""}</span></div>
+    <div style="text-align:right"><div class="muted" style="font-size:.8rem">Schriftliche Gesamtnote</div><div class="bignote">${o?tendency(o.value):"–"} <small>${o?"("+fmt(o.value)+")":""}</small></div><div class="muted" style="font-size:.78rem">${o?`aus ${o.n} Arbeit${o.n>1?"en":""}, gewichteter Notenwert`:""}</div></div></div>
+    <h3>Arbeiten</h3><div class="tablewrap"><table><thead><tr><th>Arbeit</th><th>Datum</th><th class="num">Punkte</th><th class="num">Prozent</th><th class="num">Note</th><th class="num">Notenwert</th><th class="num">Gewicht</th></tr></thead><tbody>${rows||`<tr><td colspan="7" class="muted">Keine Daten</td></tr>`}</tbody></table></div>
+    <div style="margin-top:6px"><div><h3>Kompetenzentwicklung</h3>${RA.length?lineChart({xLabels:xl,series,height:forPrint?250:300}):'<p class="muted">Keine bewerteten Arbeiten.</p>'}</div>
+    <div><h3>Bereiche im Vergleich zum Klassenmittel</h3><div class="tablewrap">${cmp}</div><p class="hint">Stufe 0–4. * = enthält das Kriterium, das mit LRS-Nachteilsausgleich bewertet wurde.</p></div></div>
+    <h3>Originalprofile</h3>${lvLegend}<div class="profiles">${boxes}</div></div>`;
+}
+
+/* --- Notenliste --- */
+function viewNoten(){
+  const AS=arbeitenSorted();const sort=DB.ui.sort||"name";
+  let ps=visiblePersons().map(p=>({p,o:overall(p.id)}));
+  if(sort==="note")ps.sort((x,y)=>(x.o?.value??9)-(y.o?.value??9));
+  return `<div class="card"><div class="row" style="justify-content:space-between"><div><h2>Notenliste schriftliche Leistung</h2><p class="hint">Einzelnoten mit Tendenz nach dem Schlüssel der jeweiligen Arbeit. Gesamt = gewichteter Schnitt der Notenwerte (Gewichte unter „Arbeiten“).</p></div>
+    <div class="row"><button class="btn sec" id="printList">Drucken</button><button class="btn sec" id="csvNoten">CSV Noten</button><button class="btn sec" id="csvDetail">CSV Details (alle Kriterien)</button></div></div>
+    <div class="tablewrap"><table><thead><tr><th class="sortable" data-sort="name">Name ${sort==="name"?"▲":""}</th><th>Klasse</th>${AS.map(a=>`<th class="num">${esc(prof(a).short)}<br><span style="font-weight:500">${fmtDate(a.date)}${a.counts?" · ×"+fmt(Number(a.weight),1):" · zählt nicht"}</span></th>`).join("")}<th class="num sortable" data-sort="note">Gesamt ${sort==="note"?"▲":""}</th></tr></thead>
+    <tbody>${ps.map(({p,o})=>`<tr><td><a href="#" data-goto="${p.id}">${esc(p.name)}</a></td><td>${esc(p.className||"")}</td>${AS.map(a=>{const r=recordFor(p.id,a);if(!r)return `<td class="num muted">–</td>`;const m=calc(r,a);return `<td class="num"><span class="grade">${m.display}</span> <span class="muted" style="font-size:.8rem">${fmt(m.pct,0)} %</span>${r.lrsNta?' <span class="tag nta">NTA</span>':""}</td>`}).join("")}<td class="num grade">${noteText(o?.value)}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function csv(rows,name){const s="﻿"+rows.map(r=>r.map(c=>{c=c==null?"":String(c);return /[";\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(";")).join("\r\n");
+  const b=new Blob([s],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function csvNoten(){const AS=arbeitenSorted();const head=["Name","Klasse"];AS.forEach(a=>head.push(a.title+" Note",a.title+" Prozent",a.title+" Notenwert"));head.push("Gesamt Notenwert","Gesamt Tendenz","Anzahl Arbeiten");
+  const rows=[head];for(const p of visiblePersons()){const r0=[p.name,p.className];AS.forEach(a=>{const r=recordFor(p.id,a);if(!r){r0.push("","","");return}const m=calc(r,a);r0.push(m.display,fmt(m.pct,1),fmt(m.nw))});const o=overall(p.id);r0.push(o?fmt(o.value):"",o?tendency(o.value):"",o?o.n:0);rows.push(r0)}
+  csv(rows,"Deutsch5_Notenliste.csv")}
+function csvDetail(){
+  const AS=arbeitenSorted();
+  const cols=["Name","Klasse","Arbeit","Datum","Name in der Datei","LRS-NTA","Hinweise","Punkte","Maximum","Prozent","Note","Notenwert",...DB.areas.map(a=>"Bereich "+a.name)];
+  const critCols=[];AS.forEach(a=>prof(a).criteria.forEach(c=>{const k=prof(a).short+" · "+c.name;if(!critCols.includes(k))critCols.push(k)}));
+  const rows=[[...cols,...critCols]];
+  for(const p of visiblePersons())for(const a of AS){const r=recordFor(p.id,a);if(!r)continue;const P=prof(a),m=calc(r,a);
+    const crit=critCols.map(k=>{const c=P.criteria.find(c=>P.short+" · "+c.name===k);return c?clampLv(r.levels[c.id]):""});
+    rows.push([p.name,p.className,a.title,fmtDate(r.date||a.date),r.rawName,r.lrsNta?"ja":"",r.flags.join(", "),m.total,m.max,fmt(m.pct,1),m.display,fmt(m.nw),
+      ...DB.areas.map(ar=>{const v=areaValue(r,a,ar.id,false).v;return v==null?"":fmt(v,2)}),...crit])}
+  csv(rows,"Deutsch5_Details.csv")}
+
+/* --- Arbeiten --- */
+function viewArbeiten(){
+  const AS=arbeitenSorted();
+  return `<div class="card"><h2>Importierte Arbeiten</h2><p class="hint">Titel, Datum (Reihenfolge im Verlauf) und Gewicht für die Gesamtnote kannst du ändern. „Zählt für die Note“ ausschalten, wenn eine Arbeit nur für die Kompetenzentwicklung genutzt werden soll.</p>
+  ${AS.map(a=>{const P=prof(a);const n=a.records.length,rated=a.records.filter(r=>!r.ignored&&r.personId&&isRated(r,a)).length,ign=a.records.filter(r=>r.ignored).length,open=a.records.filter(r=>!r.ignored&&!r.personId).length;
+    return `<div class="pbox" style="margin-bottom:10px"><div class="row" style="justify-content:space-between">
+      <div class="row"><input type="text" data-a="${a.id}" data-f="title" value="${esc(a.title)}" style="min-width:260px;font-weight:700">
+      <label>Datum <input type="date" data-a="${a.id}" data-f="date" value="${esc(a.date||"")}"></label>
+      <label>Gewicht <input type="number" min="0" step="0.5" data-a="${a.id}" data-f="weight" value="${a.weight}" style="width:70px"></label>
+      <label class="row" style="gap:4px"><input type="checkbox" data-a="${a.id}" data-f="counts" ${a.counts?"checked":""}> zählt für die Note</label></div>
+      <div class="row"><button class="btn sec small" data-review="${a.id}">Zuordnung prüfen</button><button class="btn danger small" data-del="${a.id}">Löschen</button></div></div>
+      <p class="hint" style="margin:8px 0 0">${esc(P.title)} · Datei: ${esc(a.fileName||"")} · ${n} Datensätze, davon ${rated} bewertet und zugeordnet${ign?", "+ign+" ignoriert":""}${open?`, <b style="color:var(--color-error)">${open} offen</b>`:""}.
+      Notengrenzen (Punkte): ${Object.entries(P.T(a)).map(([g,t])=>g+" ab "+t).join(" · ")} von ${P.max(a)}.</p></div>`}).join("")||'<p class="muted">Noch keine Arbeiten.</p>'}</div>
+  <div class="card"><h2>So wird die Gesamtnote berechnet</h2><p class="hint">Jede Arbeit wird mit ihrem eigenen Notenschlüssel in einen stufenlosen Notenwert umgerechnet: Wer genau die Punktgrenze einer Note erreicht, erhält g,5 (z. B. 2,5 an der Grenze zur 2); je näher die Punktzahl an der nächstbesseren Grenze liegt, desto näher kommt der Wert an g−0,5. Die volle Punktzahl ergibt 1,0, null Punkte 6,0. Die Gesamtnote ist der gewichtete Mittelwert dieser Notenwerte über alle Arbeiten, die das Kind mitgeschrieben hat. Die Tendenz entsteht wie in den Auswertungsapps aus den Vierteln des Notenbereichs (bestes Viertel „+“, schlechtestes „−“). So zählt z. B. eine 2 in der Zootiere-Arbeit (Schlüssel 80/66/50/40/18 %) genauso wie eine 2 in den Arbeiten mit Fachschaftsschlüssel (87/73/59/45/18 %).</p></div>`;
+}
+
+/* --- Personen --- */
+function viewPersonen(){
+  const ps=visiblePersons();const AS=arbeitenSorted();
+  const open=DB.arbeiten.flatMap(a=>a.records.filter(r=>!r.ignored&&!r.personId).map(r=>({a,r})));
+  return `${open.length?`<div class="card" style="border-color:var(--rust-mid)"><h2>Offene Zuordnungen</h2><p class="hint">${open.length} Datensätze sind noch keiner Person zugeordnet.</p><button class="btn cta" id="resolveOpen">Jetzt zuordnen</button></div>`:""}
+  <div class="card"><h2>Namen &amp; Zuordnung</h2><p class="hint">Hier siehst du, welche Schreibweisen zu einer Person gehören. Doppelte Personen führst du zusammen; einen falsch zugeordneten Datensatz verschiebst du über „Zuordnung prüfen“ bei der Arbeit oder über die Auswahl in der Tabelle.</p>
+  <div class="tablewrap"><table><thead><tr><th>Anzeigename</th><th>Klasse</th><th>Schreibweisen</th>${AS.map(a=>`<th>${esc(prof(a).short)}</th>`).join("")}<th>Zusammenführen</th></tr></thead><tbody>
+  ${ps.map(p=>`<tr><td><input type="text" data-pname="${p.id}" value="${esc(p.name)}"></td><td><input type="text" data-pcls="${p.id}" value="${esc(p.className||"")}" style="width:70px"></td>
+    <td>${(p.aliases||[]).map(a=>`<span class="tag">${esc(a)}</span>`).join("")}</td>
+    ${AS.map(a=>{const rs=recordsOf(p.id,a);return `<td>${rs.length?rs.map(r=>`<span class="tag ${rs.length>1?"warn":r.auto?"":"ok"}" title="${r.auto?"automatisch zugeordnet":"bestätigt"}">${esc(r.rawName)}</span>`).join(""):'<span class="muted">–</span>'}</td>`}).join("")}
+    <td><select class="in" data-merge="${p.id}"><option value="">… in Person</option>${ps.filter(x=>x!==p).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div>
+  <p class="hint">Grün = bestätigt, grau = automatisch zugeordnet, rot = mehrere Datensätze derselben Arbeit (bitte prüfen).</p>
+  <div class="row"><button class="btn sec" id="addPerson">Person hinzufügen</button></div></div>`;
+}
+
+/* --- Einstellungen --- */
+function viewSettings(){
+  const used=Object.keys(PROFILES).filter(k=>DB.arbeiten.some(a=>a.profile===k));
+  const list=used.length?used:Object.keys(PROFILES);
+  return `<div class="card"><h2>Übergreifende Kompetenzbereiche</h2><p class="hint">Namen der Bereiche, die in den Verlaufsgrafiken erscheinen.</p>
+    ${DB.areas.map((ar,i)=>`<div class="row" style="margin:4px 0"><i style="display:inline-block;width:18px;height:4px;border-radius:2px;background:${SERIES[i%SERIES.length]}"></i><input type="text" data-area="${ar.id}" value="${esc(ar.name)}" style="min-width:300px"></div>`).join("")}</div>
+  <div class="card"><h2>Zuordnung der Kriterien zu Bereichen</h2><p class="hint">Jedes Kriterium einer Arbeit fließt in genau einen Bereich (oder in keinen). Ein Bereich mit mehreren Kriterien zeigt deren mittlere Stufe.</p>
+    <div class="profiles">${list.map(k=>{const P=PROFILES[k];return `<div class="pbox"><h4>${esc(P.title)}</h4><table>${P.criteria.map(c=>`<tr><td style="font-size:.86rem">${esc(c.name)}${c.id===P.nta?' <span class="tag nta">NTA</span>':""}</td><td><select class="in" data-map="${k}|${c.id}"><option value="">– kein Bereich –</option>${DB.areas.map(ar=>`<option value="${ar.id}" ${DB.mapping[k]?.[c.id]===ar.id?"selected":""}>${esc(ar.name)}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`}).join("")}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sec" id="resetMap">Standardzuordnung wiederherstellen</button></div></div>
+  <div class="card"><h2>Sicherung</h2><p class="hint">Alle Daten liegen nur im Browser dieses Geräts. Sichere den Gesamtstand regelmäßig (enthält Namen, sicher ablegen). Eine Sicherung lässt sich über „Auswertung importieren“ wieder einspielen.</p>
+    <div class="row"><button class="btn" id="backup">Gesamtsicherung exportieren</button><button class="btn danger" id="wipe">Alle Daten löschen</button></div></div>`;
+}
+
+/* --- Ereignisse --- */
+function bindView(){
+  const v=el("view");
+  v.querySelectorAll("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();DB.ui.person=a.dataset.goto;TAB="profil";DB.ui.tab=TAB;save();render();scrollTo(0,0)});
+  v.querySelectorAll("[data-person]").forEach(d=>d.onclick=()=>{DB.ui.person=d.dataset.person;save();render()});
+  const ps=el("pSearch");if(ps){ps.oninput=()=>{DB.ui.q=ps.value;render();const n=el("pSearch");n.focus();n.setSelectionRange(n.value.length,n.value.length)}}
+  const hs=el("heatSel");if(hs)hs.onchange=()=>{DB.ui.heatA=hs.value;save();render()};
+  v.querySelectorAll("[data-sort]").forEach(t=>t.onclick=()=>{DB.ui.sort=t.dataset.sort;save();render()});
+  if(el("csvNoten"))el("csvNoten").onclick=csvNoten;
+  if(el("csvDetail"))el("csvDetail").onclick=csvDetail;
+  if(el("printList"))el("printList").onclick=()=>{el("print").innerHTML=`<div class="pp-head"><h1>Notenliste Deutsch · schriftliche Leistung${DB.ui.cls?" · "+esc(DB.ui.cls):""}</h1><span>${fmtDate(new Date().toISOString().slice(0,10))}</span></div>`+el("view").querySelector(".tablewrap").outerHTML+`<p class="pp-foot">Gesamt = gewichteter Schnitt der Notenwerte (Schlüssel der jeweiligen Arbeit). Tendenz nach Vierteln des Notenbereichs.</p>`;window.print()};
+  if(el("printOne"))el("printOne").onclick=()=>printProfiles([DB.persons.find(p=>p.id===DB.ui.person)]);
+  if(el("printAll"))el("printAll").onclick=()=>printProfiles(visiblePersons());
+  v.querySelectorAll("[data-a]").forEach(i=>i.onchange=()=>{const a=DB.arbeiten.find(x=>x.id===i.dataset.a),f=i.dataset.f;a[f]=f==="counts"?i.checked:f==="weight"?Math.max(0,Number(i.value)||0):i.value;save();render()});
+  v.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{const a=DB.arbeiten.find(x=>x.id===b.dataset.review);openMatchDialog(a,a.records.slice().sort((x,y)=>x.rawName.localeCompare(y.rawName,"de")),false)});
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const a=DB.arbeiten.find(x=>x.id===b.dataset.del);if(!confirm(`„${a.title}“ mit allen Datensätzen löschen? Personen bleiben erhalten.`))return;DB.arbeiten=DB.arbeiten.filter(x=>x!==a);save();render()});
+  if(el("resolveOpen"))el("resolveOpen").onclick=()=>{const a=DB.arbeiten.find(a=>a.records.some(r=>!r.ignored&&!r.personId));openMatchDialog(a,a.records.filter(r=>!r.ignored&&!r.personId),true)};
+  v.querySelectorAll("[data-pname]").forEach(i=>i.onchange=()=>{const p=DB.persons.find(x=>x.id===i.dataset.pname);if(i.value.trim())p.name=i.value.trim();save();render()});
+  v.querySelectorAll("[data-pcls]").forEach(i=>i.onchange=()=>{DB.persons.find(x=>x.id===i.dataset.pcls).className=i.value.trim();save();render()});
+  v.querySelectorAll("[data-merge]").forEach(s=>s.onchange=()=>{if(!s.value)return;const from=DB.persons.find(p=>p.id===s.dataset.merge),to=DB.persons.find(p=>p.id===s.value);
+    const clash=DB.arbeiten.filter(a=>recordsOf(from.id,a).length&&recordsOf(to.id,a).length);
+    if(!confirm(`„${from.name}“ in „${to.name}“ zusammenführen?${clash.length?"\n\nAchtung: In "+clash.map(a=>a.title).join(", ")+" haben beide einen Datensatz. Danach bitte dort „Zuordnung prüfen“.":""}`)){s.value="";return}
+    DB.arbeiten.forEach(a=>a.records.forEach(r=>{if(r.personId===from.id)r.personId=to.id}));to.aliases=[...new Set([...(to.aliases||[]),...(from.aliases||[])])];if(!to.className)to.className=from.className;
+    DB.persons=DB.persons.filter(p=>p!==from);save();render();toast("Zusammengeführt.")});
+  if(el("addPerson"))el("addPerson").onclick=()=>{const n=prompt("Name der Person:");if(n&&n.trim()){newPerson(n.trim(),DB.ui.cls||"");save();render()}};
+  v.querySelectorAll("[data-area]").forEach(i=>i.onchange=()=>{DB.areas.find(a=>a.id===i.dataset.area).name=i.value.trim()||"Bereich";save();render()});
+  v.querySelectorAll("[data-map]").forEach(s=>s.onchange=()=>{const[k,c]=s.dataset.map.split("|");DB.mapping[k]=DB.mapping[k]||{};DB.mapping[k][c]=s.value||null;save();toast("Zuordnung gespeichert.")});
+  if(el("resetMap"))el("resetMap").onclick=()=>{if(!confirm("Standardzuordnung und Bereichsnamen wiederherstellen?"))return;DB.mapping=JSON.parse(JSON.stringify(DEFAULT_MAPPING));DB.areas=JSON.parse(JSON.stringify(DEFAULT_AREAS));save();render()};
+  if(el("backup"))el("backup").onclick=()=>{const b=new Blob([JSON.stringify({kind:"d5-statistik-sicherung",exportedAt:new Date().toISOString(),db:DB},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Deutsch5_Statistik_Sicherung_"+new Date().toISOString().slice(0,10)+".json";a.click()};
+  if(el("wipe"))el("wipe").onclick=()=>{if(!confirm("Wirklich alle importierten Arbeiten, Personen und Zuordnungen auf diesem Gerät löschen?"))return;DB=blankDB();save();render()};
+}
+function restoreBackup(data){if(!data.db||data.db.version!==1){alert("Unbekannte Sicherungsversion.");return}
+  if(DB.arbeiten.length&&!confirm("Vorhandene Daten durch die Sicherung ersetzen?"))return;DB=data.db;save();render();toast("Sicherung eingespielt.")}
+function printProfiles(list){
+  el("print").innerHTML=list.filter(Boolean).map(p=>`<div class="ppage"><div class="pp-head"><h1>Deutsch 5 · Lernstand</h1><span>${fmtDate(new Date().toISOString().slice(0,10))}</span></div>${profileHTML(p,true)}<p class="pp-foot">Stufen: 0 nicht vorhanden · 1 in Ansätzen · 2 Mindeststandard · 3 Regelstandard · 4 Leistungsstandard. Gesamtnote = gewichteter Schnitt der Notenwerte der einzelnen Arbeiten.</p></div>`).join("");
+  setTimeout(()=>window.print(),50);
+}
+window.addEventListener("afterprint",()=>{el("print").innerHTML=""});
+render();
+</script>
+</body>
+</html>

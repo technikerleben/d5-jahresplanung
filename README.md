@@ -35,6 +35,7 @@ Die Anzahl der Etappen richtet sich nach Umfang und Lerngegenstand. Zootiere ist
 ## Struktur
 
 - `index.html` – interaktive Jahresübersicht
+- `apps/statistik/` – **Lernstand & Noten**: Import der JSON-Sicherungen aus den Auswertungsapps (Wunschbriefe LEK 1, Zootiere- und Märchen-Klassenarbeit), Namensabgleich, Kompetenzverlauf, schriftliche Gesamtnote, Profile, Notenliste, CSV. Daten bleiben im Browser.
 - `planung/` – gemeinsame Jahresstandards und Aufgabentypen
 - `01-wunschbriefe/` bis `06-ganzschrift/` – Themenordner mit Planung, Status und Verweisen
 - `skill.md` – Arbeitsregeln für die Weiterentwicklung des Repositories
