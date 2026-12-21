@@ -26,17 +26,17 @@ In der Märchenreihe ging es darum, vorgegebene Merkmale einzuhalten. In Reihe 4
 
 ## Zwei Welten zur Wahl (nur für die Übung)
 
-| | **Zauberschule Sturmfels** | **Gruselgeschichten** |
+| | **Haus Blaugrund** | **Gruselgeschichten** |
 |---|---|---|
 | Rahmen | eigene Welt mit Infos, Orten, Figuren, Gegenständen, Impulskarten und Bildern → [zauberschule/Welt.md](zauberschule/Welt.md) | parallele Wahl für Kinder, die nicht mit der Zauberschule arbeiten möchten → [grusel/Gruselspur.md](grusel/Gruselspur.md) |
 | Material | wird für die Reihe neu erstellt | Material aus dem Deutschbuch („Gespenstercasting“) und wenige eigene Impulskarten |
 | Gemeinsam | gleiche Etappen, gleiche Merkblätter, gleiche Gelingensnachweis-Indikatoren | |
 
-**Die LEK bleibt wie geplant (Zauberschule, neues Material).** Deshalb arbeiten auch Kinder aus der Gruselspur mindestens einmal mit einer Zauberschul-Karte. Am besten geschieht das in den Inputs, weil die Beispiele dort aus Sturmfels stammen.
+**Die LEK bleibt wie geplant (Zauberschule, neues Material).** Deshalb arbeiten auch Kinder aus der Gruselspur mindestens einmal mit einer Zauberschul-Karte. Am besten geschieht das in den Inputs, weil die Beispiele dort aus Haus Blaugrund stammen.
 
 ## Niveaus: Wie viel kommt aus der Vorgabe?
 
-Die Sterne beschreiben, **wie frei** ein Kind mit dem Material umgeht. Sie sagen nichts darüber, wie gut der Text sein muss. Die Welt Sturmfels ist so gebaut, dass sie vor allem **★★** trägt.
+Die Sterne beschreiben, **wie frei** ein Kind mit dem Material umgeht. Sie sagen nichts darüber, wie gut der Text sein muss. Die Welt von Haus Blaugrund ist so gebaut, dass sie vor allem **★★** trägt.
 
 | | Herkunft von Orten, Figuren und Impulsen | Beispiel |
 |---|---|---|
@@ -58,7 +58,7 @@ Die Etappen folgen dem Raster K1–K5. Jede hat die übliche Architektur: **Inpu
 
 - **Genre-Vergleich:** Was durfte im Märchen nicht vorkommen? Was darf jetzt vorkommen? Die No-Go-Liste „Passt nicht ins Märchen“ wird umgedreht: Jetzt ist vieles erlaubt, solange es zur eigenen Welt passt.
 - **Startziel:** Jedes Kind übernimmt den Überarbeitungstipp aus der Märchen-Klassenarbeit als persönliches Ziel in den Lernbuddy.
-- **Welt kennenlernen:** Eine Erkundung von Sturmfels (Karte, Bilder, Figuren) und ein kurzer Blick in die Gruselspur. Danach wählt jedes Kind seine Welt.
+- **Welt kennenlernen:** Eine Erkundung von Haus Blaugrund und der Insel Sturmfels (Karte, Bilder, Figuren) und ein kurzer Blick in die Gruselspur. Danach wählt jedes Kind seine Welt.
 
 ### Etappe 1 · Material nutzen und eine Erzählidee entwickeln (K1)
 
@@ -121,17 +121,17 @@ Die Etappen folgen dem Raster K1–K5. Jede hat die übliche Architektur: **Inpu
 
 ### Danach · Wahlzeit (mögliche Projekte)
 
-- **Sturmfels-Chronik:** ein Klassenbuch mit den besten überarbeiteten Geschichten aus beiden Welten, angelehnt an das Märchenbuch P1.
+- **Blaugrund-Chronik:** ein Klassenbuch mit den besten überarbeiteten Geschichten aus beiden Welten, angelehnt an das Märchenbuch P1.
 - **Gruselnacht-Lesung:** gestaltend vorlesen, mit Geräuschen. Das schließt an die Sprachspur Kommunikation an.
 - **Hörspiel** einer eigenen Szene, z. B. mit der Studio-App.
-- **Weltenbau:** Für Sturmfels eine neue Figur, einen Ort oder eine Impulskarte gestalten, die in die Welt aufgenommen wird (★★★-Angebot).
+- **Weltenbau:** Für Haus Blaugrund eine neue Figur, einen Ort oder eine Impulskarte gestalten, die in die Welt aufgenommen wird (★★★-Angebot).
 - **Umformen:** Ein Märchen wird zur Zauberschul- oder Gruselgeschichte. Das ist die Brücke zu P3 aus Reihe 3.
 
-Danach folgt die **Lernerfolgskontrolle**: Material A/B/C wie geplant, neue Zauberschule bzw. neue Figuren, Orte und Ereignisse. Es gibt keine Karten aus Sturmfels.
+Danach folgt die **Lernerfolgskontrolle**: Material A/B/C wie geplant, neue Zauberschule bzw. neue Figuren, Orte und Ereignisse. Es gibt keine Karten aus Haus Blaugrund.
 
 ## Sperrregel für Material
 
-- Karten, Figuren und Orte aus Sturmfels sind **Übungsmaterial**. Gelingensnachweise und Probearbeit können eigene, feste Sturmfels-Impulse nutzen. Die LEK nutzt eine **andere** Schule und andere Karten.
+- Karten, Figuren und Orte aus Haus Blaugrund sind **Übungsmaterial**. Gelingensnachweise und Probearbeit können eigene, feste Blaugrund-Impulse nutzen. Die LEK nutzt eine **andere** Schule und andere Karten.
 - Das Material aus dem Deutschbuch („Gespenstercasting“) erscheint nicht in der LEK.
 
 ## Noch offen
@@ -140,5 +140,5 @@ Danach folgt die **Lernerfolgskontrolle**: Material A/B/C wie geplant, neue Zaub
 - Schwelle für die Gelingensnachweise (4 von 5 wie in Zootiere/Märchen?)
 - LEK-Format: klassisch mit Termin oder offen wie die Märchen-Klassenarbeit F4
 - welches Deutschbuch, welche Seiten zu „Gespenstercasting“
-- Bilder für Sturmfels: wer erzeugt sie, und mit welchem Werkzeug? → [Bildstil und Bildliste](zauberschule/Bildstil_Bildliste.md)
+- Bilder für Haus Blaugrund: wer erzeugt sie, und mit welchem Werkzeug? → [Bildstil und Bildliste](zauberschule/Bildstil_Bildliste.md)
 - eigenes Reihen-Repo (`d5ur4-…`), sobald die Materialproduktion beginnt

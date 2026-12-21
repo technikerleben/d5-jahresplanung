@@ -1,6 +1,6 @@
-# Zauberschule Sturmfels · Bildstil und Bildliste
+# Haus Blaugrund · Bildstil und Bildliste
 
-**Status:** Entwurf · Vorlage für KI-Bilder (Vorgehen wie in der Märchenreihe, `d5ur3-maerchen/planung/Bildstil.md`)  
+**Status:** Entwurf (B1–B3 an Fassung 2 des Weltbuchs angepasst, übrige Motive folgen mit den Karten) · Vorlage für KI-Bilder (Vorgehen wie in der Märchenreihe, `d5ur3-maerchen/planung/Bildstil.md`)  
 **Stand:** 21.12.2026
 
 ## Bildstil
@@ -14,9 +14,9 @@
 | Figuren | gut lesbare Haltung, wenige Striche im Gesicht; Schulkleidung: Pullover, Wollschal, Gummistiefel, Umhängetasche. Keine Umhänge oder Hüte, die an bekannte Zauberschulen erinnern. |
 | Text im Bild | keiner |
 | Lesbarkeit | erkennbar bei 4–6 cm Breite in Graustufen (Karten, A5-Druck) |
-| Farbfassung | gedämpfte Lasur: Nebelgrau, Meerblau, Leuchtturm-Gelb als einzige warme Akzentfarbe |
+| Farbfassung | gedämpfte Lasur: Nebelgrau, Meerblau, ein kühles Nebelblau für den Bannnebel, Felsrot für Sturmfels, Leuchtturm-Gelb als einzige warme Akzentfarbe |
 | Format | Karten 4:3 quer oder 1:1; Inselkarte 4:3; PNG, mindestens 1500 px |
-| Dateinamen | `assets/bilder/sturmfels/<motiv>_strich.png` / `_farbe.png`; Nachweis „KI-generiert (Werkzeug), C. Wegemann“ |
+| Dateinamen | `assets/bilder/blaugrund/<motiv>_strich.png` / `_farbe.png`; Nachweis „KI-generiert (Werkzeug), C. Wegemann“ |
 
 **Prompt-Baustein Stil:**
 
@@ -24,7 +24,7 @@
 
 Farbfassung ergänzen:
 
-> *with a soft transparent watercolor wash in fog grey and sea blue, warm lighthouse yellow as the only accent, black outlines kept*
+> *with a soft transparent watercolor wash in fog grey, sea blue and a cool misty blue, muted rust red for the cliffs, warm lighthouse yellow as the only accent, black outlines kept*
 
 **Negativ:** *text, letters, numbers, wizard hats, robes, wands, broomsticks, house crests, famous film or book franchise style, photorealistic, 3D, gore, horror*
 
@@ -34,9 +34,9 @@ Farbfassung ergänzen:
 
 | Nr. | Motiv (Datei) | Beschreibung (Prompt-Kern) | Einsatz |
 |---|---|---|---|
-| B1 | **Die Insel** (`insel`) | small rocky island in a northern sea, an old stone school building with towers clinging to the rock, a tall lighthouse on top, a narrow stone path across mudflats leading to the island, low fog | Titel Input/Merkblatt, Weltbuch-Deckblatt, Stilreferenz |
-| B2 | **Inselkarte** (`inselkarte`) | hand-drawn treasure-map style overview of the island with lighthouse, school, greenhouse, cave entrance, stone path, small symbols only, no labels | Inselkarte (Beschriftung später im Satz) |
-| B3 | **Gezeitenpfad** (`gezeitenpfad`) | narrow stone path through wet mudflats disappearing into thick fog, footprints, one lantern | Ortskarte O1 |
+| B1 | **Die Inseln** (`insel`) | a tall red sandstone island with steep cliffs in the North Sea, a small harbour village with colourful fishermen's huts at its foot and a long staircase up the cliff; beside it a small low dune island covered by a thick dome of fog, the top of a lighthouse and crooked rooftops and towers of an old rambling school building just visible in the fog; a sandbank path between the two islands at low tide | Titel Input/Merkblatt, Weltbuch-Deckblatt, Stilreferenz |
+| B2 | **Inselkarte** (`inselkarte`) | hand-drawn treasure-map style overview of two neighbouring islands: a large high cliff island with harbour, staircase, bird cliff and a lone rock stack in the sea; a small dune island with a hollow in the middle, rambling school building, lighthouse at the northern tip, greenhouse, cave entrance; a sandbank path connecting both; small symbols only, no labels | Inselkarte (Beschriftung später im Satz) |
+| B3 | **Gezeitenpfad** (`gezeitenpfad`) | wet sandbank path between two islands at low tide, disappearing into a thick wall of fog, footprints in the sand, a faint lighthouse glow inside the fog | Ortskarte O1 |
 | B4 | **Muschelsaal** (`muschelsaal`) | long dining hall with walls and ceiling covered in shells, long wooden tables, candles | Ortskarte O2 |
 | B5 | **Lichtkammer** (`lichtkammer`) | top room of a lighthouse with a huge glowing lamp, iron stairs, window to the night sea | Ortskarte O3 |
 | B6 | **Flüsterarchiv** (`fluesterarchiv`) | old library with crooked shelves, one row closed off with a heavy chain, books slightly floating | Ortskarte O4 |

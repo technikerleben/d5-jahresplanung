@@ -5,12 +5,12 @@
 
 ## Zweck
 
-Kinder, die nicht in der Zauberschule Sturmfels schreiben möchten, wählen Gruselgeschichten. Diese Spur knüpft an die schulinterne Einheit **„Gespenstercasting – auf Basis von Material erzählen“** an.
+Kinder, die nicht in der Haus Blaugrund schreiben möchten, wählen Gruselgeschichten. Diese Spur knüpft an die schulinterne Einheit **„Gespenstercasting – auf Basis von Material erzählen“** an.
 
 - Gleiche Etappen, gleiche Merkblätter, gleiche Gelingensnachweis-Indikatoren wie in der Zauberschulspur
 - Material: vorrangig das **Deutschbuch** (Gespenstercasting). Kapitel und Seiten werden ergänzt, sobald sie feststehen.
 - Ergänzend wenige eigene Karten im selben Format (Ort · Figur · Ereignis), damit die Arbeitsweise identisch bleibt
-- Die **LEK bleibt die geplante Zauberschul-Aufgabe**. Die Inputs arbeiten mit Beispielen aus Sturmfels, damit auch die Gruselspur das Prüfungsformat kennt.
+- Die **LEK bleibt die geplante Zauberschul-Aufgabe**. Die Inputs arbeiten mit Beispielen aus Haus Blaugrund, damit auch die Gruselspur das Prüfungsformat kennt.
 
 ## Niveaus (wie in der Zauberschule)
 

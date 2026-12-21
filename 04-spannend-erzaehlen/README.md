@@ -39,7 +39,7 @@ Das schulinterne Curriculum arbeitet mit „Gespenstercasting“. Die Zauberschu
 
 - **Übergang aus Reihe 3:** vom Weiterschreiben zum eigenen Erzählen. Der vorgegebene Anfang wird über die Etappen abgebaut, bis nur noch Material-Karten bleiben.
 - **Kreativität steht im Mittelpunkt**, anders als beim Einhalten der Märchenmerkmale in Reihe 3.
-- **Übungsrahmen Zauberschule Sturmfels** (Infos, Bilder, Figuren), auf Wunsch nutzbar. Die Welt bildet vor allem ★★ ab:
+- **Übungsrahmen Haus Blaugrund** (Infos, Bilder, Figuren), auf Wunsch nutzbar. Die Welt bildet vor allem ★★ ab:
   - ★ nur Orte, Figuren und Impulse aus der Vorgabe
   - ★★ Vorgaben als Rahmen, weiterentwickelt und ergänzt
   - ★★★ weitgehend oder komplett eigenes Material
@@ -50,8 +50,8 @@ Das schulinterne Curriculum arbeitet mit „Gespenstercasting“. Die Zauberschu
 ## Planungsdateien
 
 - [Mögliche Etappen (Entwurf)](Etappen_Entwurf.md): Übergang aus Reihe 3, Niveaus, Etappen 1–5, Wahlzeit, Sperrregel, offene Fragen
-- [Zauberschule Sturmfels · Weltbuch](zauberschule/Welt.md): Welt, Regeln der Magie, 8 Orte, 10 Figuren, 8 Zauberdinge, 12 Impulse, Nutzung nach Niveau
-- [Bildstil und Bildliste Sturmfels](zauberschule/Bildstil_Bildliste.md): Stil, Prompt-Bausteine, 19 Motive
+- [Haus Blaugrund · Weltbuch](zauberschule/Welt.md): Zauberschule auf der Nordseeinsel Sturmfels, Bann und Nebel, Regeln, Schulleben, Geister, 8 Orte, 10 Figuren, 8 Zauberdinge, 12 Impulse, Nutzung nach Niveau
+- [Bildstil und Bildliste Haus Blaugrund](zauberschule/Bildstil_Bildliste.md): Stil, Prompt-Bausteine, 19 Motive
 - [Gruselspur](grusel/Gruselspur.md): parallele Wahl, Anbindung Gespenstercasting, ergänzende Gruselkarten
 
 ## Nächster Planungsschritt
