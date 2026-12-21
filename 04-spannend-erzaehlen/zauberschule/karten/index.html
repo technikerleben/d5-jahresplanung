@@ -85,6 +85,7 @@
     .card .tag{color:#000;background:#fff!important;border:0.3mm solid #333}
   }
   .card .more{display:none}
+  .card:focus-visible,.mini:focus-visible,.bar button:focus-visible,.close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .card .more .field{margin:5px 0 0}
   .card .more .field b{font-size:8pt}
 </style>
@@ -232,7 +233,7 @@ function fields(x){
 function card(x){
   const sub = x.typ==="ort" ? x.wo : x.rolle;
   const teaser = x.typ==="ort" ? x.unheimlich : x.geheimnis;
-  return `<article class="card" data-id="${x.id}" data-typ="${x.typ}">
+  return `<article class="card" data-id="${x.id}" data-typ="${x.typ}" tabindex="0" role="button" aria-label="${x.name} öffnen">
     <div class="pic">${pic(x)}<span class="tag ${x.typ}">${x.typ==="ort"?"Ort":"Figur"}</span></div>
     <div class="body"><h3>${x.name}</h3><div class="sub">${sub}</div>
       <div class="teaser">${teaser}</div><div class="more">${fields(x)}</div></div>
@@ -245,16 +246,28 @@ function render(){
   if(filter!=="ort") parts.push(`<h2 class="group">Figuren</h2><div class="grid">${FIGUREN.map(f=>card({...f,typ:"figur"})).join("")}</div>`);
   document.getElementById("list").innerHTML=parts.join("");
 }
+let lastFocus=null;
+function isOpen(){return document.getElementById("ov").classList.contains("show")}
 function open(id){
   const x=byId[id];
+  lastFocus=document.activeElement;
   document.getElementById("detail").innerHTML=`
     <div class="pic">${pic(x)}</div>
     <div class="txt"><button class="close" aria-label="Schließen">×</button>
       <h3>${x.name}</h3><div class="sub">${x.typ==="ort"?"Ort · "+x.wo:"Figur · "+x.rolle}</div>${fields(x)}</div>`;
   document.getElementById("ov").classList.add("show");
+  history.pushState({karte:id},"");
+  document.querySelector("#detail .close").focus({preventScroll:true});
 }
+function hide(){
+  document.getElementById("ov").classList.remove("show");
+  if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+/* Schließen über Knopf/Hintergrund/Esc geht über den Verlauf, damit „Zurück“ und Wischen dasselbe tun */
+function closeDetail(){ if(isOpen()) history.back(); }
+window.addEventListener("popstate",()=>{ if(isOpen()) hide(); });
 function mini(x){
-  return `<div class="mini" data-id="${x.id}"><div class="pic">${pic(x)}</div>
+  return `<div class="mini" data-id="${x.id}" tabindex="0" role="button" aria-label="${x.name} öffnen"><div class="pic">${pic(x)}</div>
     <div><b>${x.name}</b><br><span style="color:var(--muted);font-style:italic">${x.typ==="ort"?x.wo:x.rolle}</span></div></div>`;
 }
 document.querySelector(".bar").addEventListener("click",e=>{
@@ -272,9 +285,15 @@ document.querySelector(".bar").addEventListener("click",e=>{
 });
 document.addEventListener("click",e=>{
   const c=e.target.closest(".card,.mini"); if(c){open(c.dataset.id);return;}
-  if(e.target.id==="ov"||e.target.closest(".close")) document.getElementById("ov").classList.remove("show");
+  if(e.target.id==="ov"||e.target.closest(".close")) closeDetail();
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("ov").classList.remove("show")});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeDetail();return;}
+  if((e.key==="Enter"||e.key===" ")&&!isOpen()){
+    const c=e.target.closest&&e.target.closest(".card,.mini");
+    if(c){e.preventDefault();open(c.dataset.id);}
+  }
+});
 render();
 </script>
 </body>
