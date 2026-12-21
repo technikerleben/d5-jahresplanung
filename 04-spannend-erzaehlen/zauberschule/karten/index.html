@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haus Blaugrund · Schreibkarten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3ead6; --card:#fbf6ea; --ink:#2b2119; --muted:#7d6f5c; --blue:#1f3557;
+    --blue-soft:#dfe6ef; --line:#d8ccb4; --ort:#2f5d73; --figur:#7a4a2a; --gold:#c9a24e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Crimson Text",Georgia,serif;color:var(--ink);background:var(--paper);
+       background-image:radial-gradient(rgba(0,0,0,.025) 1px,transparent 1px);background-size:4px 4px;font-size:19px;line-height:1.4}
+  header{padding:28px 24px 8px;text-align:center}
+  header h1{margin:0;font-size:2.4rem;color:var(--blue);letter-spacing:.01em}
+  header p{margin:.2rem 0 0;color:var(--muted);font-style:italic;font-size:1.15rem}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(243,234,214,.96);border-bottom:1px solid var(--line);
+       display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px 16px}
+  .bar button{font:inherit;font-size:1.05rem;border:1.5px solid var(--blue);background:transparent;color:var(--blue);
+       padding:7px 18px;border-radius:999px;cursor:pointer}
+  .bar button.on{background:var(--blue);color:#fff}
+  .bar .draw{border-color:var(--gold);color:#5a4413;background:#f6e7bf}
+  .bar .sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+  main{max-width:1280px;margin:0 auto;padding:22px 18px 60px}
+  h2.group{color:var(--blue);font-size:1.6rem;margin:26px 4px 12px;border-bottom:1px solid var(--line);padding-bottom:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;
+        box-shadow:0 2px 0 rgba(0,0,0,.04),0 6px 18px rgba(60,40,20,.08);display:flex;flex-direction:column;
+        transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,40,20,.14)}
+  .card .pic{aspect-ratio:1/1;position:relative;background:var(--blue-soft);overflow:hidden}
+  .card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      color:var(--blue);gap:6px;background:linear-gradient(160deg,#e7edf3,#cdd8e4)}
+  .ph .sym{font-size:3.4rem;line-height:1}
+  .ph .t{font-style:italic;color:#56657a;font-size:1rem}
+  .card .tag{position:absolute;left:10px;top:10px;font-size:.85rem;color:#fff;padding:2px 10px;border-radius:999px}
+  .tag.ort{background:var(--ort)} .tag.figur{background:var(--figur)}
+  .card .body{padding:12px 16px 16px}
+  .card h3{margin:0;font-size:1.45rem;line-height:1.15;color:var(--ink)}
+  .card .sub{color:var(--muted);font-style:italic;font-size:1rem;margin-top:2px}
+  .card .teaser{margin-top:8px;font-size:1.02rem}
+  /* detail */
+  .overlay{position:fixed;inset:0;background:rgba(25,20,15,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:18px}
+  .overlay.show{display:flex}
+  .detail{background:var(--card);border-radius:16px;max-width:980px;width:100%;max-height:92vh;overflow:auto;
+          display:grid;grid-template-columns:minmax(260px,420px) 1fr;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .detail .pic{aspect-ratio:1/1;position:relative;background:var(--blue-soft)}
+  .detail .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .detail .txt{padding:22px 26px 26px}
+  .detail h3{margin:0;font-size:2rem;color:var(--blue)}
+  .detail .sub{color:var(--muted);font-style:italic;margin-bottom:10px}
+  .field{margin:12px 0 0}
+  .field b{display:block;color:var(--blue);font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
+  .field.quote{background:#f1e8d3;border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px;font-style:italic}
+  .field.secret{background:var(--blue-soft);padding:8px 12px;border-radius:6px}
+  .close{position:sticky;top:0;float:right;font:inherit;font-size:1.6rem;border:none;background:none;cursor:pointer;color:var(--muted)}
+  /* trio */
+  .duo{display:none;max-width:980px;margin:6px auto 0;background:#fff8e6;border:1.5px dashed var(--gold);border-radius:14px;padding:14px 18px}
+  .duo.show{display:block}
+  .duo .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .duo h4{margin:0 0 6px;color:#5a4413;font-size:1.15rem}
+  .duo .mini{display:flex;gap:12px;align-items:center;cursor:pointer}
+  .duo .mini .pic{width:90px;height:90px;border-radius:10px;overflow:hidden;position:relative;flex:none;background:var(--blue-soft)}
+  .duo .mini .pic img{width:100%;height:100%;object-fit:cover}
+  .duo .mini .ph .sym{font-size:2rem} .duo .mini .ph .t{display:none}
+  .duo .hint{margin-top:10px;color:var(--muted);font-style:italic;font-size:1rem}
+  footer{text-align:center;color:var(--muted);font-size:.95rem;padding:0 16px 30px}
+  @media (max-width:720px){.detail{grid-template-columns:1fr}.duo .row{grid-template-columns:1fr}}
+  /* print: 4 Karten pro A4-Seite, alles aufgeklappt */
+  @media print{
+    @page{size:A4;margin:10mm}
+    body{background:#fff;font-size:11pt}
+    header,.bar,.duo,.overlay,footer,h2.group{display:none!important}
+    main{padding:0;max-width:none}
+    .grid{grid-template-columns:1fr 1fr;gap:6mm}
+    .card{break-inside:avoid;box-shadow:none;border:0.4mm solid #999;border-radius:3mm;cursor:default}
+    .card .pic{aspect-ratio:16/10}
+    .card .teaser{display:none}
+    .card .more{display:block!important;font-size:10pt}
+    .card .tag{color:#000;background:#fff!important;border:0.3mm solid #333}
+  }
+  .card .more{display:none}
+  .card .more .field{margin:5px 0 0}
+  .card .more .field b{font-size:8pt}
+</style>
+</head>
+<body>
+<header>
+  <h1>Haus Blaugrund · Schreibkarten</h1>
+  <p>Orte und Figuren für deine eigene Geschichte</p>
+</header>
+
+<div class="bar">
+  <button data-f="alle" class="on">Alle</button>
+  <button data-f="ort">Orte</button>
+  <button data-f="figur">Figuren</button>
+  <span class="sep"></span>
+  <button class="draw" id="draw">✦ Ort und Figur ziehen</button>
+</div>
+
+<main>
+  <div class="duo" id="duo"></div>
+  <div id="list"></div>
+</main>
+
+<div class="overlay" id="ov"><div class="detail" id="detail"></div></div>
+
+<footer>Übungsmaterial Deutsch 5 · Reihe 4 „Spannend erzählen“ · Haus Blaugrund – Hohe Schule für Bannzauber und Geisterkunde</footer>
+
+<script>
+const ORTE = [
+  {id:"ort-01-gezeitenpfad", name:"Der Gezeitenpfad", wo:"zwischen Sturmfels und Blaugrund", sym:"〰",
+   weiss:"Eine schmale Sandbank, die nur bei Ebbe aus dem Meer auftaucht. Sie ist der einzige Weg zur Schule.",
+   unheimlich:"Bei Nebel verschwindet der Pfad. Manche sagen, er führe dann woandershin.",
+   sinne:"Stiefel schmatzen im nassen Sand · Wasser gluckert in den Prielen · es riecht nach Salz und Tang · kalter Wind im Gesicht"},
+  {id:"ort-02-muschelsaal", name:"Der Muschelsaal", wo:"Haus Blaugrund", sym:"🐚",
+   weiss:"Der große Speisesaal. Das Gewölbe ist mit Tausenden Muscheln besetzt, die im Kerzenlicht schimmern.",
+   unheimlich:"Hält man eine Muschel ans Ohr, hört man manchmal Stimmen statt Meeresrauschen.",
+   sinne:"Duft nach Tee, Butter und Kerzenwachs · Tassen klirren · Stimmengewirr · alles glitzert"},
+  {id:"ort-03-lichtkammer", name:"Die Lichtkammer", wo:"Spitze des Leuchtturms", sym:"✸",
+   weiss:"Hier brennt das Licht, das den Bann über Blaugrund hält. Nur die Schulleiterin hat einen Schlüssel.",
+   unheimlich:"Nachts flackert das Licht manchmal in einem Muster, als wolle es etwas sagen.",
+   sinne:"Das Licht summt leise · der Wind heult um den Turm · das Eisengeländer ist eiskalt · die Gläser sind warm"},
+  {id:"ort-04-fluesterarchiv", name:"Das Flüsterarchiv", wo:"Haus Blaugrund, unter dem Reetdach", sym:"📜",
+   weiss:"Die Bibliothek der Schule. Die Bücher flüstern ihren Titel, wenn man an ihnen vorbeigeht.",
+   unheimlich:"Eine Regalreihe ist mit einer schweren Kette abgesperrt. Von dort kommt manchmal ein Seufzen.",
+   sinne:"Geruch nach altem Papier und Staub · Seiten rascheln · leises Flüstern · Leitern knarren"},
+  {id:"ort-05-nebelgarten", name:"Der Nebelgarten", wo:"Haus Blaugrund", sym:"❦",
+   weiss:"Ein altes Gewächshaus aus Eisen und Glas voller Zauberkräuter. Es ist immer warm und feucht.",
+   unheimlich:"Eine Ranke wächst jede Nacht ein Stück weiter, obwohl niemand sie gießt.",
+   sinne:"Feuchte Wärme auf der Haut · beschlagene Scheiben · Geruch nach nasser Erde · es tropft von den Blättern"},
+  {id:"ort-06-tropfsteingrotte", name:"Die Tropfsteingrotte", wo:"unter Haus Blaugrund", sym:"◭",
+   weiss:"Höhlen unter der Schule, die nur bei Ebbe trocken sind. An den Wänden sind alte Zauberzeichen.",
+   unheimlich:"Wer die Flut vergisst, sitzt fest. Manchmal leuchten die alten Zeichen von selbst.",
+   sinne:"Wasser tropft · jeder Schritt hallt · der Stein ist kalt und glitschig · es riecht nach Tang"},
+  {id:"ort-07-brodelkueche", name:"Die Brodelküche", wo:"Haus Blaugrund", sym:"⚗",
+   weiss:"Hier lernt man Tränke und Kräuterkunde. Überall stehen Kessel, Gläser und Flaschen.",
+   unheimlich:"Ein Glas im obersten Regal hat kein Etikett und leuchtet grünlich.",
+   sinne:"Kessel blubbern · Dampf beschlägt die Brille · es riecht scharf und süß zugleich · die Tische kleben"},
+  {id:"ort-08-schlafturm", name:"Der Schlafturm", wo:"Haus Blaugrund", sym:"☾",
+   weiss:"Hier schlafen die Kinder, je vier in einem Zimmer, mit Blick aufs Meer.",
+   unheimlich:"Im obersten Flur ist eine Tür zugemauert. Trotzdem hört man dahinter Schritte.",
+   sinne:"Möwen kreischen am Morgen · Dielen knarren · der Wind rüttelt am Fenster · warme, schwere Decken"},
+  {id:"ort-09-versiegelter-fluegel", name:"Der versiegelte Flügel", wo:"Haus Blaugrund", sym:"⛓",
+   weiss:"Ein Teil des Hauses, dessen Türen mit Bannzeichen verschlossen sind. Niemand spricht darüber.",
+   unheimlich:"Manchmal steht dort oben ein Fenster offen, obwohl niemand hineinkommt.",
+   sinne:"Dicker Staub · ein kalter Luftzug unter der Tür · völlige Stille · ein leises Summen"},
+  {id:"ort-10-hafen", name:"Der Hafen im Unterland", wo:"Insel Sturmfels", sym:"⚓",
+   weiss:"Bunte Fischerbuden, kleine Boote und die Bäckerei. Hier kommen die neuen Kinder mit dem Boot an.",
+   unheimlich:"Nachts liegt manchmal ein Boot am Steg, das niemandem gehört.",
+   sinne:"Geruch nach Fisch und frischem Brot · Möwengeschrei · Taue klappern an den Masten · Wellen schwappen an die Mauer"},
+  {id:"ort-11-vogelfelsen", name:"Vogelfelsen und Langer Jan", wo:"Steilküste von Sturmfels", sym:"⛰",
+   weiss:"An der roten Klippe brüten Tausende Seevögel. Davor ragt eine Felsnadel aus dem Meer, der Lange Jan.",
+   unheimlich:"Bei Sturm sieht es manchmal so aus, als stünde jemand oben auf dem Langen Jan.",
+   sinne:"Ohrenbetäubendes Kreischen · Gischt spritzt bis nach oben · der Wind zerrt an der Jacke · es riecht nach Fisch"},
+  {id:"ort-12-klabautermann", name:"Gaststube „Zum Klabautermann“", wo:"Insel Sturmfels, am Hafen", sym:"☕",
+   weiss:"Eine gemütliche Gaststube mit Kamin. Hier erzählen sich die Inselleute ihre Geschichten.",
+   unheimlich:"Wenn die kleine Glocke über der Theke von allein läutet, kommt ein Sturm. Sagen die Leute.",
+   sinne:"Kaminfeuer knistert · Tee mit Kandis knackt in der Tasse · leises Gemurmel · der Holzboden knarrt"}
+];
+
+const FIGUREN = [
+  {id:"fig-01-ida", name:"Ida", rolle:"10 Jahre · neu in Haus Blaugrund", sym:"✎",
+   aussehen:"dunkelblonde Zöpfe, Sommersprossen, gelbe Regenjacke, abgewetzter brauner Koffer",
+   staerke:"mutig, gibt nicht auf", schwaeche:"zeichnet ihre Bannzeichen oft zu schnell und damit falsch",
+   geheimnis:"Ihr Vater hat ihr ein Stück Kreide geschenkt, „nur für den Notfall“. Woher hat er sie?",
+   sagt:"„Wir schaffen das. Irgendwie.“"},
+  {id:"fig-02-noor", name:"Noor", rolle:"10 Jahre · neu in Haus Blaugrund", sym:"📖",
+   aussehen:"dunkle Locken, runde Brille, dicker roter Wollschal, grauer Mantel",
+   staerke:"liest alles und weiß fast immer eine Lösung aus einem Buch", schwaeche:"hat Angst im Dunkeln",
+   geheimnis:"Sie versteht als Einzige, was die Bücher im Flüsterarchiv wirklich flüstern.",
+   sagt:"„Dazu habe ich mal etwas gelesen …“"},
+  {id:"fig-03-ben", name:"Ben", rolle:"11 Jahre · neu in Haus Blaugrund", sym:"☺",
+   aussehen:"groß, grüne Strickmütze, blaue Windjacke, Seesack über der Schulter",
+   staerke:"bringt alle zum Lachen, auch in schlimmen Momenten", schwaeche:"nimmt Regeln nicht ernst",
+   geheimnis:"Er schreibt nachts heimlich Briefe an jemanden, „der im Leuchtturm wohnt“.",
+   sagt:"„Echt jetzt? Na gut, ich bin dabei!“"},
+  {id:"fig-04-emre", name:"Emre", rolle:"11 Jahre · seit einem Jahr in Haus Blaugrund", sym:"🗝",
+   aussehen:"wilde schwarze Locken, dicker Strickpullover, fast immer eine Tasse Tee in der Hand",
+   staerke:"kennt jede Abkürzung und alle Gezeitenzeiten auswendig", schwaeche:"redet, bevor er nachdenkt",
+   geheimnis:"Er hat einen Schlüssel aus Treibholz gefunden, der in keine bekannte Tür passt.",
+   sagt:"„Neu, was? Wartet’s ab.“"},
+  {id:"fig-05-alva-sturmfels", name:"Alva Sturmfels", rolle:"Schulleiterin", sym:"✦",
+   aussehen:"sehr alt, klein und zierlich, weißes Haar im Knoten, dicker grauer Wollschal, sehr helle Augen",
+   staerke:"weiß fast alles über die Inseln", schwaeche:"sagt nie mehr als nötig",
+   geheimnis:"Jeden Abend verlässt sie für eine Stunde die Schule. Wohin?",
+   sagt:"„Moin. Und nun seht richtig hin.“"},
+  {id:"fig-06-herr-knarr", name:"Herr Knarr", rolle:"Hausmeister und Leuchtturmwärter", sym:"⚒",
+   aussehen:"grauer Vollbart, dunkelblauer Fischerpullover, Schirmmütze, alte Messinglaterne",
+   staerke:"kann alles reparieren, sogar Zauberei", schwaeche:"brummig, misstraut den Kindern",
+   geheimnis:"Er spricht mit dem Leuchtturmlicht, als wäre es eine Person.",
+   sagt:"„Moin. Ihr seid spät. Die Flut kommt.“"},
+  {id:"fig-07-frau-pfefferkorn", name:"Frau Dr. Pfefferkorn", rolle:"Lehrerin für Tränke und Kräuter", sym:"⚗",
+   aussehen:"rundlich, rote Wangen, Brille auf der Nasenspitze, Kräuterschürze voller Flecken",
+   staerke:"erklärt geduldig und liebt Experimente", schwaeche:"vergesslich, lässt überall Dinge herumstehen",
+   geheimnis:"Vor Jahren ist einer ihrer Tränke verschwunden. Sie sucht ihn noch immer.",
+   sagt:"„Ach du liebe Güte, wo habe ich das nur hingestellt?“"},
+  {id:"fig-08-wiebke", name:"Wiebke Janssen", rolle:"Bäckerin im Unterland von Sturmfels", sym:"🥨",
+   aussehen:"kräftig, Mehl an den Armen, blau-weiß gestreifte Schürze, rote Haare unter einem Kopftuch",
+   staerke:"kennt jeden auf der Insel und steckt Kindern heimlich Rosinenbrötchen zu", schwaeche:"furchtbar neugierig",
+   geheimnis:"Ihre Großmutter war Schülerin in Haus Blaugrund. Und sie selbst?",
+   sagt:"„Na, min Deern, wieder die Flut verpasst?“"},
+  {id:"fig-09-kompass", name:"Kompass", rolle:"der Schulkater", sym:"🐾",
+   aussehen:"getigert, mit einem weißen Fleck in Pfeilform auf der Stirn",
+   staerke:"findet immer den Weg, auch im dichtesten Nebel", schwaeche:"lässt sich nichts befehlen",
+   geheimnis:"Wo Kompass sitzt, passiert bald etwas.",
+   sagt:"„Mrrrau.“ (Mehr sagt er nicht.)"},
+  {id:"fig-10-kreisch", name:"Kreisch", rolle:"die Sturmmöwe", sym:"🕊",
+   aussehen:"riesige, zerzauste Möwe mit frechem Blick",
+   staerke:"fliegt bei jedem Wetter und bringt Botschaften", schwaeche:"stiehlt alles, was glänzt",
+   geheimnis:"Sie trägt einen Ring am Bein, den niemand angebracht hat.",
+   sagt:"„Krrreisch!“"},
+  {id:"fig-11-nebelkind", name:"Das Nebelkind", rolle:"ein Geist am Gezeitenpfad", sym:"☁",
+   aussehen:"blasse, durchscheinende Kindergestalt, erscheint nur bei Nebel",
+   staerke:"kann durch Wände gehen", schwaeche:"kann nicht sprechen, nur zeigen",
+   geheimnis:"Es scheint etwas zu suchen.",
+   sagt:"… (Es spricht nicht. Es zeigt nur.)"},
+  {id:"fig-12-der-kapitaen", name:"Der Kapitän", rolle:"Seemannsgeist im Muschelsaal", sym:"⚓",
+   aussehen:"freundlicher, durchscheinender alter Seemann in altmodischer Jacke und Mütze",
+   staerke:"kennt alle Geschichten der Schule", schwaeche:"vergisst ständig, dass er ein Geist ist, und will Tee trinken",
+   geheimnis:"Seinen vollen Namen kennt niemand. Und das ist auch besser so.",
+   sagt:"„Ahoi, ihr Landratten! Zu meiner Zeit …“"}
+];
+
+const all = [...ORTE.map(o=>({...o,typ:"ort"})), ...FIGUREN.map(f=>({...f,typ:"figur"}))];
+const byId = Object.fromEntries(all.map(x=>[x.id,x]));
+
+function pic(x){
+  return `<img src="bilder/${x.id}.jpg" alt="${x.name}" loading="lazy"
+    onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',innerHTML:'<span class=sym>${x.sym}</span><span class=t>Bild folgt</span>'}))">`;
+}
+function fields(x){
+  if(x.typ==="ort") return `
+    <div class="field"><b>Wo?</b>${x.wo}</div>
+    <div class="field"><b>Das weiß man</b>${x.weiss}</div>
+    <div class="field secret"><b>Das ist unheimlich</b>${x.unheimlich}</div>
+    <div class="field quote"><b>Das hörst, riechst und spürst du hier</b>${x.sinne}</div>`;
+  return `
+    <div class="field"><b>Aussehen</b>${x.aussehen}</div>
+    <div class="field"><b>Stärke</b>${x.staerke}</div>
+    <div class="field"><b>Schwäche</b>${x.schwaeche}</div>
+    <div class="field secret"><b>Offenes Geheimnis</b>${x.geheimnis}</div>
+    <div class="field quote"><b>So klingt ${x.typ==="figur"?"die Figur":""}</b>${x.sagt}</div>`;
+}
+function card(x){
+  const sub = x.typ==="ort" ? x.wo : x.rolle;
+  const teaser = x.typ==="ort" ? x.unheimlich : x.geheimnis;
+  return `<article class="card" data-id="${x.id}" data-typ="${x.typ}">
+    <div class="pic">${pic(x)}<span class="tag ${x.typ}">${x.typ==="ort"?"Ort":"Figur"}</span></div>
+    <div class="body"><h3>${x.name}</h3><div class="sub">${sub}</div>
+      <div class="teaser">${teaser}</div><div class="more">${fields(x)}</div></div>
+  </article>`;
+}
+let filter="alle";
+function render(){
+  const parts=[];
+  if(filter!=="figur") parts.push(`<h2 class="group">Orte</h2><div class="grid">${ORTE.map(o=>card({...o,typ:"ort"})).join("")}</div>`);
+  if(filter!=="ort") parts.push(`<h2 class="group">Figuren</h2><div class="grid">${FIGUREN.map(f=>card({...f,typ:"figur"})).join("")}</div>`);
+  document.getElementById("list").innerHTML=parts.join("");
+}
+function open(id){
+  const x=byId[id];
+  document.getElementById("detail").innerHTML=`
+    <div class="pic">${pic(x)}</div>
+    <div class="txt"><button class="close" aria-label="Schließen">×</button>
+      <h3>${x.name}</h3><div class="sub">${x.typ==="ort"?"Ort · "+x.wo:"Figur · "+x.rolle}</div>${fields(x)}</div>`;
+  document.getElementById("ov").classList.add("show");
+}
+function mini(x){
+  return `<div class="mini" data-id="${x.id}"><div class="pic">${pic(x)}</div>
+    <div><b>${x.name}</b><br><span style="color:var(--muted);font-style:italic">${x.typ==="ort"?x.wo:x.rolle}</span></div></div>`;
+}
+document.querySelector(".bar").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="draw"){
+    const o=ORTE[Math.floor(Math.random()*ORTE.length)], f=FIGUREN[Math.floor(Math.random()*FIGUREN.length)];
+    const d=document.getElementById("duo");
+    d.innerHTML=`<div class="row"><div><h4>Dein Ort</h4>${mini({...o,typ:"ort"})}</div><div><h4>Deine Figur</h4>${mini({...f,typ:"figur"})}</div></div>
+      <div class="hint">Was passiert, wenn ${f.name} an diesen Ort kommt? Überlege dir ein unerwartetes Ereignis und plane deine Geschichte.</div>`;
+    d.classList.add("show"); window.scrollTo({top:0,behavior:"smooth"}); return;
+  }
+  filter=b.dataset.f;
+  document.querySelectorAll(".bar button[data-f]").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".card,.mini"); if(c){open(c.dataset.id);return;}
+  if(e.target.id==="ov"||e.target.closest(".close")) document.getElementById("ov").classList.remove("show");
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("ov").classList.remove("show")});
+render();
+</script>
+</body>
+</html>

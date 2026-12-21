@@ -51,6 +51,7 @@ Das schulinterne Curriculum arbeitet mit „Gespenstercasting“. Die Zauberschu
 
 - [Mögliche Etappen (Entwurf)](Etappen_Entwurf.md): Übergang aus Reihe 3, Niveaus, Etappen 1–5, Wahlzeit, Sperrregel, offene Fragen
 - [Haus Blaugrund · Weltbuch](zauberschule/Welt.md): Zauberschule auf der Nordseeinsel Sturmfels, Bann und Nebel, Regeln, Schulleben, Geister, 8 Orte, 10 Figuren, 8 Zauberdinge, 12 Impulse, Nutzung nach Niveau
+- [Schreibkarten Orte und Figuren (HTML)](zauberschule/karten/index.html): 12 Orte, 12 Figuren, Zufallsziehen, Druck 4 Karten pro A4; Bilder in `zauberschule/karten/bilder/<id>.jpg`
 - [Bildstil und Bildliste Haus Blaugrund](zauberschule/Bildstil_Bildliste.md): Stil, Prompt-Bausteine, 19 Motive
 - [Gruselspur](grusel/Gruselspur.md): parallele Wahl, Anbindung Gespenstercasting, ergänzende Gruselkarten
 
